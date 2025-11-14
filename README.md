@@ -12,6 +12,13 @@ The latest version of my homepage is available here: [[link](https://github.com/
 <br>
 An improved vision from [@Xiao-Chenguang](https://github.com/Xiao-Chenguang): [[link](https://github.com/Xiao-Chenguang/minimal-light)]
 
+## Developing 
+
+```
+chruby ruby-3.4.1  # switch to appropriate ruby version
+bundle exec jekyll server
+```
+
 ## Features
 
 - Simple and elegant personal homepage theme

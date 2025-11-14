@@ -30,10 +30,12 @@ engineering challenges.
 
 ## Upcoming Talks and Activities
 
+- **[Jan. 2026]** I will be presenting my work on a physics-informed machine learning method for stability analysis at AIAA SciTech in Orlando, FL.
 - **[Mar. 2025]** I will be presenting my work on a streaming model reduction approach and data-driven Lyapunov function inference approach at [SIAM CSE](https://www.siam.org/conferences-events/siam-conferences/cse25/) in Fort Worth, TX.
 
 ## Recent News
 
+- **[Aug. 2025]** Completed my internship at National Renewable Energy Lab over the summer in Golden, CO.
 - **[Oct. 2024]** I presented my work on Lyapunov function inference (LyapInf) at SIAM MDS in Atlanta, GA.
 
 {% include_relative _includes/publications.md %}

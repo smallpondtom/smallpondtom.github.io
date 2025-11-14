@@ -10,3 +10,13 @@ main:
     bibtex: 
     notes: Oral Presentation
     image: ./assets/img/kse_train_ff.png
+  - title: "Physics-Informed Machine Learning for Characterizing System Stability"
+    authors: <Strong>Tomoki Koike</strong> and Elizabeth Qian
+    conference_short: ArXiv
+    conference: ArXiV
+    pdf: https://arxiv.org/abs/2511.08831
+    code: https://github.com/smallpondtom/LyapunovFunctionInference.jl
+    page:
+    bibtex:
+    notes: Oral Presentation
+    image: ./assets/img/lyapinf_pendulum.png
