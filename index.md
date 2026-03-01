@@ -30,11 +30,13 @@ engineering challenges.
 
 ## Upcoming Talks and Activities
 
-- **[Jan. 2026]** I will be presenting my work on a physics-informed machine learning method for stability analysis at AIAA SciTech in Orlando, FL.
-- **[Mar. 2025]** I will be presenting my work on a streaming model reduction approach and data-driven Lyapunov function inference approach at [SIAM CSE](https://www.siam.org/conferences-events/siam-conferences/cse25/) in Fort Worth, TX.
+- **[Jul. 2026]** I will present my work on SparseModesNet at the 17th World Congress of Computational Mechanics (WCCM-ECCOMAS 2026) in Munich, Germany 
+- **[May. 2026]** I will be presenting my work on Streaming Operator Inference at 27th Conference of the International Linear Algebra Society (ILAS 2026) and Young Mathematicians in Model Order Reduction (YMMOR 2026) in Blacksburg, VA.
+- **[Apr. 2026]** I will presenting my work on SparseModesNet at 4th Southeast Applied & Computational Math Student Workshop
 
 ## Recent News
 
+- **[Feb. 2026]** My work on Streaming Operator Inference is on ArXiv! ([LINK](https://arxiv.org/abs/2601.12161))
 - **[Aug. 2025]** Completed my internship at National Renewable Energy Lab over the summer in Golden, CO.
 - **[Oct. 2024]** I presented my work on Lyapunov function inference (LyapInf) at SIAM MDS in Atlanta, GA.
 

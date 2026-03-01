@@ -1,5 +1,24 @@
 main:
-
+    
+  - title: "Streaming Operator Inference for Model Reduction of Large-Scale Dynamical Systems"
+    authors: <Strong>Tomoki Koike</strong>, Prakash Mohan, Marc T. Henry de Frahan, Julie Bessac, and Elizabeth Qian
+    conference_short: ArXiv
+    conference: ArXiv
+    pdf: https://arxiv.org/pdf/2601.12161
+    page:
+    code: https://github.com/smallpondtom/StreamingOpInf
+    bibtex:
+    image: ./assets/img/u_slice_comparison_train_test_300.png
+  - title: "Physics-Informed Machine Learning for Characterizing System Stability"
+    authors: <Strong>Tomoki Koike</strong> and Elizabeth Qian
+    conference_short: AIAA SciTech
+    conference: AIAA SciTech Forum and Exposition, Jan. 2026
+    pdf: https://arc.aiaa.org/doi/10.2514/6.2026-1617
+    code: https://github.com/smallpondtom/LyapunovFunctionInference.jl
+    page:
+    bibtex:
+    notes: Oral Presentation
+    image: ./assets/img/lyapinf_pendulum.png
   - title: "Energy-Preserving Reduced Operator Inference for Efficient Design and Control"
     authors: <strong>Tomoki Koike</strong> and Elizabeth Qian
     conference_short: AIAA SciTech
@@ -10,13 +29,3 @@ main:
     bibtex: 
     notes: Oral Presentation
     image: ./assets/img/kse_train_ff.png
-  - title: "Physics-Informed Machine Learning for Characterizing System Stability"
-    authors: <Strong>Tomoki Koike</strong> and Elizabeth Qian
-    conference_short: ArXiv
-    conference: ArXiV
-    pdf: https://arxiv.org/abs/2511.08831
-    code: https://github.com/smallpondtom/LyapunovFunctionInference.jl
-    page:
-    bibtex:
-    notes: Oral Presentation
-    image: ./assets/img/lyapinf_pendulum.png
