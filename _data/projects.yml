@@ -1,4 +1,13 @@
 main:
+  - title: "PruneDeepONet"
+    description: An Interpretable Operator Learning with Hierarchical Sparsity, which is a neural operator framework combining DeepONet architecture with LassoNet-style hierarchical sparsity for automatic basis selection and improved interpretability.
+    image: ./assets/img/darcy_forward.png
+    link: https://github.com/smallpondtom/prunedeeponet
+
+  - title: "PolyMORpy"
+    description: High-performance Python JAX implementation of PDE solvers for benchmark PDEs with a focus on model reduction with explicit matrix coefficients of polynomial-structured governing equations.
+    image: ./assets/img/kawahara_basic.png
+    link: https://github.com/smallpondtom/PolyMORpy
 
   - title: "LiftAndLearn.jl"
     description: "Julia package of the nonlinear non-intrusive model reductions methods including Operator Inference and Lift & Learn"
