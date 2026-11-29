@@ -1,0 +1,32 @@
+{%- assign profile = site.data.profile -%}
+{%- assign tp = tr_data.profile -%}
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-id">
+      <p class="footer-name">{{ profile.name }}</p>
+      <p class="muted">{{ tp.position | default: profile.position }} · {{ tp.affiliation | default: profile.affiliation }}</p>
+    </div>
+
+    <div class="footer-contact">
+      <p class="label">{{ t.get_in_touch }}</p>
+      <div class="email-row">
+        <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+        <button class="icon-btn copy-btn" type="button" data-copy="{{ profile.email }}" aria-label="{{ t.copy_email }}" title="{{ t.copy_email }}">
+          <span class="copy-icon">{% include icon.html name="copy" %}</span>
+          <span class="copied-icon">{% include icon.html name="check" %}</span>
+        </button>
+      </div>
+      <ul class="social" aria-label="Social links">
+        {%- for link in profile.links %}
+        <li><a class="icon-btn" href="{{ link.url }}" target="_blank" rel="noopener" aria-label="{{ link.label }}" title="{{ link.label }}">{% include icon.html name=link.icon %}</a></li>
+        {%- endfor %}
+        <li><a class="icon-btn" href="{{ '/blog/feed.xml' | relative_url }}" aria-label="{{ t.rss }}" title="{{ t.rss }}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.2" fill="currentColor"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© {{ site.time | date: "%Y" }} {{ profile.name }}. {{ t.built_with }}</p>
+    <a class="to-top" href="#top">{{ t.back_to_top }} {% include icon.html name="arrow-up" %}</a>
+  </div>
+  <p class="sr-only" role="status" aria-live="polite" id="copy-status" data-copied="{{ t.copied }}"></p>
+</footer>

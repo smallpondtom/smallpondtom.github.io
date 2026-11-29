@@ -1,0 +1,157 @@
+{%- comment -%}
+  HOME PAGE body, shared by index.html (English) and ja/index.html (Japanese).
+  The *content* comes from the _data/ folder:
+    profile.yml       -> hero + about
+    news.yml          -> news list
+    publications.yml  -> items with `featured: true`
+    projects.yml      -> items with `featured: true`
+    experience.yml    -> items with `highlight: true`
+    _posts/           -> latest blog post
+  Japanese text comes from the matching files in _data/ja/ (English is used for anything
+  not translated). To reorder sections, move the <section> blocks and renumber "num".
+{%- endcomment -%}
+{%- include i18n-setup.html -%}
+{%- assign profile = site.data.profile -%}
+{%- assign tp = tr_data.profile -%}
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-name">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow">{{ tp.affiliation | default: profile.affiliation }} · {{ tp.location | default: profile.location }}</p>
+      {%- assign parts = profile.name | split: " " %}
+      <h1 class="hero-name" id="hero-name"><span>{{ parts.first }}</span> <span>{{ parts.last }}</span></h1>
+      {%- if tp.name_local %}<p class="name-local">{{ tp.name_local }}</p>{% endif %}
+      {%- assign tagline = tp.tagline | default: profile.tagline %}
+      <p class="hero-tagline">{{ tagline | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+      <ul class="credentials">
+        {%- assign creds = tp.credentials | default: profile.credentials -%}
+        {%- for c in creds %}<li>{{ c }}</li>{% endfor %}
+      </ul>
+      <ul class="hero-links" aria-label="Profiles and contact">
+        {%- for link in profile.links %}
+        <li><a class="btn" href="{{ link.url }}" target="_blank" rel="noopener">{% include icon.html name=link.icon %} {{ link.label }}</a></li>
+        {%- endfor %}
+        <li><a class="btn" href="mailto:{{ profile.email }}">{% include icon.html name="email" %} {{ t.email }}</a></li>
+        <li><a class="btn btn-ink" href="{{ profile.cv | relative_url }}" target="_blank" rel="noopener">{% include icon.html name="download" %} {{ t.cv }}</a></li>
+      </ul>
+    </div>
+    <figure class="hero-photo">
+      <img src="{{ profile.headshot | relative_url }}" alt="{{ tp.headshot_alt | default: profile.headshot_alt }}" width="720" height="900" fetchpriority="high">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 01 ABOUT ============ -->
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container section-grid">
+    {% include section-head.html num="01" title=t.about id="about" %}
+    <div class="section-body">
+      <div class="about-grid">
+        <div class="prose about-text">
+          {%- assign about = tp.about | default: profile.about -%}
+          {%- for para in about %}
+          {{ para | markdownify }}
+          {%- endfor %}
+        </div>
+        <aside class="interests" aria-labelledby="interests-title">
+          <h3 class="label" id="interests-title">{{ t.interests }}</h3>
+          <dl>
+            {%- assign interests = tp.interests | default: profile.interests -%}
+            {%- for i in interests %}
+            <div><dt>{{ i.name }}</dt><dd>{{ i.detail }}</dd></div>
+            {%- endfor %}
+          </dl>
+        </aside>
+      </div>
+
+      <div class="news" aria-labelledby="news-title">
+        <h3 class="label" id="news-title">{{ t.news }}</h3>
+        <ul class="news-list">
+          {%- for item in site.data.news.items limit: site.data.news.show_on_home %}
+            {%- assign tr = nil -%}
+            {%- if tr_data -%}{%- assign tr = tr_data.news.items | where: "en", item.text | first -%}{%- endif -%}
+            {%- assign n_text = tr.text | default: item.text %}
+          <li><span class="news-date">{{ item.date | localize_date: lang }}</span><span class="news-text">{{ n_text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 PUBLICATIONS ============ -->
+<section class="section section-alt" id="publications" aria-labelledby="selected-publications-title">
+  <div class="container section-grid">
+    {%- assign more_url = lbase | append: "/publications/" %}
+    {% include section-head.html num="02" title=t.selected_pubs id="selected-publications" link=more_url link_text=t.all_pubs %}
+    <div class="section-body pub-list">
+      {%- assign featured_pubs = site.data.publications | where: "featured", true -%}
+      {%- for pub in featured_pubs limit: 4 %}
+        {% include publication.html pub=pub %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 PROJECTS ============ -->
+<section class="section" id="projects" aria-labelledby="featured-projects-title">
+  <div class="container section-grid">
+    {%- assign more_url = lbase | append: "/projects/" %}
+    {% include section-head.html num="03" title=t.featured_projects id="featured-projects" link=more_url link_text=t.all_projects %}
+    <div class="section-body card-grid">
+      {%- assign featured_projects = site.data.projects | where: "featured", true -%}
+      {%- for p in featured_projects limit: 4 %}
+        {% include project.html project=p %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 EXPERIENCE ============ -->
+<section class="section section-alt" id="experience" aria-labelledby="experience-title">
+  <div class="container section-grid">
+    {%- assign more_url = lbase | append: "/cv/" %}
+    {% include section-head.html num="04" title=t.experience id="experience" link=more_url link_text=t.full_cv %}
+    <div class="section-body">
+      {%- for s in site.data.experience.sections %}
+        {%- assign highlights = s.entries | where: "highlight", true -%}
+        {%- if highlights.size > 0 %}
+          {%- assign ts = nil -%}
+          {%- if tr_data -%}{%- assign ts = tr_data.experience.sections | where: "en", s.title | first -%}{%- endif %}
+      <div class="timeline-group">
+        <h3 class="label">{{ ts.title | default: s.title }}</h3>
+        {% include timeline.html entries=highlights collapsible=true %}
+      </div>
+        {%- endif %}
+      {%- endfor %}
+      <p class="cta-row">
+        <a class="btn btn-ink" href="{{ profile.cv | relative_url }}" download>{% include icon.html name="download" %} {{ t.download_cv }}</a>
+        <a class="btn" href="{{ more_url | relative_url }}">{{ t.view_full_cv }} {% include icon.html name="arrow-right" %}</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 05 BLOG ============ -->
+<section class="section" id="writing" aria-labelledby="writing-title">
+  <div class="container section-grid">
+    {%- assign more_url = lbase | append: "/blog/" %}
+    {% include section-head.html num="05" title=t.writing id="writing" link=more_url link_text=t.all_posts %}
+    <div class="section-body">
+      {%- include lang-posts.html -%}
+      {%- if lang_posts.size > 0 %}
+        {% include post-card.html post=lang_posts.first featured=true %}
+        {%- if lang_posts.size > 1 %}
+        <ul class="post-list compact">
+          {%- for post in lang_posts offset: 1 limit: 3 %}
+          <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: t.date_month }}</time></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      {%- else %}
+        <p class="muted">{{ t.no_posts }}</p>
+      {%- endif %}
+    </div>
+  </div>
+</section>

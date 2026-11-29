@@ -1,0 +1,13 @@
+{%- comment -%} Body of the Publications page (English + Japanese). Content: _data/publications.yml {%- endcomment -%}
+{%- include i18n-setup.html -%}
+{%- assign by_year = site.data.publications | group_by: "year" -%}
+{%- for group in by_year %}
+<section class="year-group" aria-labelledby="y{{ group.name }}">
+  <h2 class="year-label" id="y{{ group.name }}">{{ group.name }}{% if lang == "ja" %}年{% endif %}</h2>
+  <div class="pub-list">
+    {%- for pub in group.items %}
+      {% include publication.html pub=pub %}
+    {%- endfor %}
+  </div>
+</section>
+{%- endfor %}

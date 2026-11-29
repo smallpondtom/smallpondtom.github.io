@@ -1,0 +1,150 @@
+# =============================================================================
+#  EXPERIENCE / CV — powers the timeline on the home page and the CV page.
+# -----------------------------------------------------------------------------
+#  Each section has a title and a list of entries. Entries with
+#  `highlight: true` also appear in the short timeline on the home page.
+#
+#  Entry fields (all optional except title):
+#    title, org, org_link, location, start, end, points (list, markdown), highlight
+#  Tip: if a value contains ": " wrap the whole value in "double quotes".
+# =============================================================================
+
+sections:
+  - title: Education
+    entries:
+      - title: Ph.D. in Aerospace Engineering & M.S. in Computational Science and Engineering
+        org: Georgia Institute of Technology
+        org_link: https://www.gatech.edu
+        location: Atlanta, GA
+        start: Aug 2021
+        end: Dec 2026
+        points:
+          - "Advisor: Dr. Elizabeth Qian"
+        highlight: true
+      - title: B.S. in Aeronautical & Astronautical Engineering
+        org: Purdue University
+        org_link: https://www.purdue.edu
+        location: West Lafayette, IN
+        start: Aug 2018
+        end: May 2021
+        points:
+          - Undergraduate research with Dr. Carolin Frueh on space-debris database scraping and data analysis.
+        highlight: true
+
+  - title: Research & Work Experience
+    entries:
+      - title: Graduate Research Assistant
+        org: Aerospace Computational Engineering Lab, Georgia Tech
+        org_link: https://www.elizabethqian.com/research/ace-group
+        location: Atlanta, GA
+        start: Aug 2022
+        end: Dec 2026
+        points:
+          - Developed **EP-OpInf**, a physics- and stability-informed surrogate modeling method that constrains the learned system operators to be energy-preserving.
+          - Researched streaming model reduction to learn reduced surrogate models from data streams as part of the ROME project. Achieved **>75% memory savings** and a **32,000× inference speedup** for turbulent channel flow at Re<sub>τ</sub> = 5200 with ~10M degrees of freedom.
+          - Developed **LyapInf**, a data-driven method that infers Lyapunov functions to certify the stability of large-scale nonlinear dynamical systems.
+        highlight: true
+      - title: Probabilistic Design Fellow Intern
+        org: GE Aerospace Research
+        org_link: https://www.geaerospace.com/research
+        start: Jun 2026
+        end: Aug 2026
+        points:
+          - Developed a **generative geometric modeling framework** for turbomachinery components, using a variational autodecoder to map latent variables to signed distance functions, with inverse design enabled by an invertible neural network.
+          - Developed a **POD-ML surrogate model** to accelerate parametric steady-state compressible Navier–Stokes simulations of high-pressure turbine blades, achieving **>250× speedup** with below 0.0005% prediction error.
+        highlight: true
+      - title: Graduate Ph.D. Intern — Reduced-Order Modeling for Turbulent Flows
+        org: National Laboratory of the Rockies
+        org_link: https://www.nrel.gov
+        location: Golden, CO
+        start: May 2025
+        end: Aug 2025
+        points:
+          - Developed a novel nonlinear manifold learning method using neural networks with built-in mode sparsification for dimensionality reduction of large-scale turbulent dynamical systems.
+          - Achieved state reconstruction errors **below 0.01%** for turbulent channel flow with ~10M degrees of freedom.
+        highlight: true
+      - title: Robotics Summer Intern
+        org: Nokia Bell Labs
+        org_link: https://www.bell-labs.com
+        location: New Providence, NJ
+        start: Jun 2022
+        end: Aug 2022
+        points:
+          - Validated multi-agent factory robot performance using Robot Operating System 2 (ROS 2).
+          - Benchmarked ROS 1 vs. ROS 2 scalability (message drop ratio, latency, jitter).
+        highlight: true
+      - title: Master's Research — UAV Capturing
+        org: Georgia Tech (advised by Dr. Jonathan Rogers)
+        location: Atlanta, GA
+        start: Aug 2021
+        end: May 2022
+        points:
+          - Built an animated quadcopter simulation in MATLAB & Simulink for UAV chase scenarios.
+          - Implemented PID and pure-pursuit controllers for target pursuit and capture.
+      - title: LiDAR Data Processing Software Intern
+        org: Terra Drone Corporation
+        location: Tokyo, Japan
+        start: May 2021
+        end: Aug 2021
+        points:
+          - Automated drone point-cloud strip adjustment, reducing a 10-hour process to 15 minutes.
+          - Developed tree-detection software with a tree-crown delineation algorithm for point-cloud data.
+
+  - title: Teaching
+    entries:
+      - title: Graduate Teaching Assistant — AE 2220 Dynamics I
+        org: "Georgia Tech (lecturer: Dr. Mayuresh Patil)"
+        start: "2022"
+        points:
+          - Fall and Spring semesters, ~60 students each.
+
+  - title: Talks & Presentations
+    entries:
+      - title: Advances in large-scale and nonlinear reduced modeling
+        org: ⟨code⟩ @ Emory, Atlanta, GA
+        start: "2026"
+      - title: Sparse mode-selecting neural networks (SparseModesNet)
+        org: WCCM-ECCOMAS 2026, Munich, Germany
+        start: "2026"
+      - title: (Large-scale) Streaming Operator Inference
+        org: ILAS 2026 & YMMOR 2026, Blacksburg, VA
+        start: "2026"
+      - title: "LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems"
+        org: AIAA SciTech 2026, Orlando, FL
+        start: "2026"
+      - title: "LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems"
+        org: SIAM DS 2025 (MS160), Denver, CO · SIAM CSE 2025 (MS196), Fort Worth, TX
+        start: "2025"
+      - title: "LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems"
+        org: SIAM MDS 2024 (MS7 & poster), Atlanta, GA · MORe24, San Diego, CA
+        start: "2024"
+      - title: Energy-Preserving Reduced Operator Inference for Efficient Design and Control
+        org: AIAA SciTech 2024, Orlando, FL
+        start: "2024"
+
+  - title: Awards & Honors
+    entries:
+      - title: Social Media Bonus Award — 1st Virtual Tesseract Hackathon, Pasteur Labs
+        org: Developed PruneDeepONet, a sparse neural operator with 32% better generalization than the baseline and ~80% fewer bases
+        start: Jan 2026
+        highlight: true
+      - title: Winner — 2020 FAA Smart Airport Student Competition
+        org: Developed a trajectory-planning algorithm
+        start: Dec 2020
+        highlight: true
+      - title: Sigma Gamma Tau, National Honor Society in Aerospace Engineering
+        start: Dec 2019
+      - title: Semester Honors & Dean's List
+        org: Purdue University
+        start: 2018 – 2021
+
+  - title: Skills
+    entries:
+      - title: Programming & HPC
+        org: Julia, Python, C++, MATLAB, Bash, Lua, SQL, MPI, OpenMP, BLAS/LAPACK, cuBLAS, Slurm
+      - title: ML & scientific computing
+        org: PyTorch, JAX, scikit-learn, pandas, FEniCS
+      - title: Tools
+        org: Git, Linux, Vim, LaTeX, Simulink, GMAT, ROS 1/2
+      - title: Languages
+        org: English (fluent), Japanese (native)

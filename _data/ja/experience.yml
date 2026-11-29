@@ -1,0 +1,158 @@
+# =============================================================================
+#  JAPANESE translations for _data/experience.yml
+# -----------------------------------------------------------------------------
+#  Only translated fields live here; everything else comes from the English file.
+#  `en:` is the English text this entry translates (must match exactly; if you
+#  change the English, re-run scripts/translate.rb or update `en:` by hand).
+#  Edit the Japanese freely. Leave `source_hash` alone: it records which English
+#  wording was translated so the script can tell when English changes.
+#  NOTE: scripts/translate.rb rewrites this file; comments below are not kept.
+# =============================================================================
+
+sections:
+- en: Education
+  title: 学歴
+  source_hash: a7e9b016c5
+- en: Research & Work Experience
+  title: 研究・職務経験
+  source_hash: 4c04281428
+- en: Teaching
+  title: 教育経験
+  source_hash: 2eecc3a6b5
+- en: Talks & Presentations
+  title: 講演・発表
+  source_hash: 9160f13794
+- en: Awards & Honors
+  title: 受賞・栄誉
+  source_hash: 16403ba09c
+- en: Skills
+  title: スキル
+  source_hash: 06e6625fec
+entries:
+- en: Ph.D. in Aerospace Engineering & M.S. in Computational Science and Engineering | Georgia Institute of Technology
+  title: 博士（航空宇宙工学）・修士（計算科学・工学）
+  org: ジョージア工科大学
+  location: 米国ジョージア州アトランタ
+  points:
+  - 指導教員：Elizabeth Qian 博士
+  source_hash: eb454bcc9d
+- en: B.S. in Aeronautical & Astronautical Engineering | Purdue University
+  title: 学士（航空宇宙工学）
+  org: パデュー大学
+  location: 米国インディアナ州ウェストラファイエット
+  points:
+  - Carolin Frueh 博士のもとで、スペースデブリのデータベース収集とデータ解析に関する学部研究に従事。
+  source_hash: ad85e1610d
+- en: Graduate Research Assistant | Aerospace Computational Engineering Lab, Georgia Tech
+  title: 大学院研究助手（Graduate Research Assistant）
+  org: Aerospace Computational Engineering Lab（ジョージア工科大学）
+  location: 米国ジョージア州アトランタ
+  points:
+  - "**EP-OpInf** を開発：学習されるオペレータにエネルギー保存性を課す、物理・安定性を考慮したサロゲートモデリング手法。"
+  - ROME プロジェクトの一環として、データストリームから縮約サロゲートモデルを学習するストリーミング型モデル縮約を研究。Re<sub>τ</sub> = 5200、約1,000万自由度の乱流チャネル流で、**75% 以上のメモリ削減**と **32,000 倍の推論高速化**を達成。
+  - "**LyapInf** を開発：リアプノフ関数を推定し、大規模非線形力学系の安定性を保証するデータ駆動型手法。"
+  source_hash: 142f897109
+- en: Probabilistic Design Fellow Intern | GE Aerospace Research
+  title: Probabilistic Design Fellow インターン
+  org: GE Aerospace Research
+  points:
+  - ターボ機械部品のための**生成的形状モデリングの枠組み**を開発。変分オートデコーダで潜在変数を符号付き距離関数に写像し、可逆ニューラルネットワークとの統合により逆設計を可能にした。
+  - 高圧タービン翼のパラメトリックな定常圧縮性 Navier–Stokes シミュレーションの収束を加速する **POD-ML サロゲートモデル**を開発し、予測誤差 0.0005% 未満で **250 倍以上の高速化**を達成。
+  source_hash: ced62bd5ee
+- en: Graduate Ph.D. Intern — Reduced-Order Modeling for Turbulent Flows | National Laboratory of the Rockies
+  title: 大学院博士課程インターン（夏季）— 乱流の縮約モデリング
+  org: National Laboratory of the Rockies
+  location: 米国コロラド州ゴールデン
+  points:
+  - 大規模乱流力学系の次元削減のため、モードのスパース化を組み込んだニューラルネットワークによる新しい非線形多様体学習を開発。
+  - 約1,000万自由度の乱流チャネル流で、状態の再構成誤差 **0.01% 未満**を達成。
+  source_hash: 51a15a0a02
+- en: Robotics Summer Intern | Nokia Bell Labs
+  title: ロボティクス サマーインターン
+  org: Nokia Bell Labs
+  location: 米国ニュージャージー州ニュープロビデンス
+  points:
+  - Robot Operating System 2（ROS 2）を用いて、工場内マルチエージェントロボットの性能を検証。
+  - ROS 1 と ROS 2 のスケーラビリティ（メッセージ欠落率、レイテンシ、ジッタ）をベンチマーク。
+  source_hash: 26f89c2935
+- en: Master's Research — UAV Capturing | Georgia Tech (advised by Dr. Jonathan Rogers)
+  title: 修士研究 — UAV 捕獲
+  org: ジョージア工科大学（指導：Jonathan Rogers 博士）
+  location: 米国ジョージア州アトランタ
+  points:
+  - UAV 追跡シナリオのため、MATLAB・Simulink でアニメーション付きのクアッドコプターシミュレーションを構築。
+  - 目標の追跡・捕獲のため、PID 制御と純追従（Pure Pursuit）制御を実装。
+  source_hash: e0c23386b0
+- en: LiDAR Data Processing Software Intern | Terra Drone Corporation
+  title: LiDAR データ処理ソフトウェア開発インターン
+  org: テラドローン株式会社
+  location: 東京
+  points:
+  - ドローン点群データのストリップ調整を自動化し、10時間かかっていた作業を15分に短縮。
+  - 樹冠抽出アルゴリズムを用いた点群データの樹木検出ソフトウェアを開発。
+  source_hash: 7cbe7ca987
+- en: 'Graduate Teaching Assistant — AE 2220 Dynamics I | Georgia Tech (lecturer: Dr. Mayuresh Patil)'
+  title: 大学院ティーチングアシスタント — AE 2220 Dynamics I
+  org: ジョージア工科大学（担当教員：Mayuresh Patil 博士）
+  points:
+  - 秋学期・春学期、各約60名。
+  source_hash: 72e29fa90d
+- en: Advances in large-scale and nonlinear reduced modeling | ⟨code⟩ @ Emory, Atlanta, GA
+  title: Advances in large-scale and nonlinear reduced modeling
+  org: "⟨code⟩ @ Emory（米国ジョージア州アトランタ）"
+  source_hash: 19c67ad22d
+- en: Sparse mode-selecting neural networks (SparseModesNet) | WCCM-ECCOMAS 2026, Munich, Germany
+  title: スパースなモード選択ニューラルネットワーク（SparseModesNet）
+  org: WCCM-ECCOMAS 2026（ドイツ・ミュンヘン）
+  source_hash: c9a884112b
+- en: "(Large-scale) Streaming Operator Inference | ILAS 2026 & YMMOR 2026, Blacksburg, VA"
+  title: "（大規模）ストリーミング・オペレータ推論"
+  org: ILAS 2026・YMMOR 2026（米国バージニア州ブラックスバーグ）
+  source_hash: 264d83500f
+- en: 'LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems | AIAA SciTech 2026, Orlando, FL'
+  title: 'LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems'
+  org: AIAA SciTech 2026（米国フロリダ州オーランド）
+  source_hash: 9d98e820ae
+- en: 'LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems | SIAM DS 2025 (MS160), Denver, CO · SIAM CSE 2025 (MS196), Fort Worth, TX'
+  title: 'LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems'
+  org: SIAM DS 2025（MS160、米国コロラド州デンバー）・SIAM CSE 2025（MS196、米国テキサス州フォートワース）
+  source_hash: d87776b611
+- en: 'LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems | SIAM MDS 2024 (MS7 & poster), Atlanta, GA · MORe24, San Diego, CA'
+  title: 'LyapInf: Data-Driven Lyapunov Function Inference for Stability Analysis of Nonlinear Dynamical Systems'
+  org: SIAM MDS 2024（MS7・ポスター、米国ジョージア州アトランタ）・MORe24（米国カリフォルニア州サンディエゴ）
+  source_hash: 73e3c0d42c
+- en: Energy-Preserving Reduced Operator Inference for Efficient Design and Control | AIAA SciTech 2024, Orlando, FL
+  title: Energy-Preserving Reduced Operator Inference for Efficient Design and Control
+  org: AIAA SciTech 2024（米国フロリダ州オーランド）
+  source_hash: a282ee78b0
+- en: Social Media Bonus Award — 1st Virtual Tesseract Hackathon, Pasteur Labs | Developed PruneDeepONet, a sparse neural operator with 32% better generalization than the baseline and ~80% fewer bases
+  title: Social Media Bonus Award — 第1回 Virtual Tesseract Hackathon（Pasteur Labs）
+  org: スパースなニューラルオペレータ PruneDeepONet を開発（ベースライン比で汎化性能が 32% 向上、基底数を約 80% 削減）
+  source_hash: 1249f758db
+- en: Winner — 2020 FAA Smart Airport Student Competition | Developed a trajectory-planning algorithm
+  title: 2020 FAA Smart Airport Student Competition 優勝
+  org: 軌道計画アルゴリズムを開発
+  source_hash: 32f6fe0438
+- en: 'Sigma Gamma Tau, National Honor Society in Aerospace Engineering | '
+  title: Sigma Gamma Tau（米国航空宇宙工学優等生協会）
+  source_hash: d8760e510d
+- en: Semester Honors & Dean's List | Purdue University
+  title: Semester Honors・Dean's List（成績優秀者表彰）
+  org: パデュー大学
+  source_hash: ceb4a365a1
+- en: Programming & HPC | Julia, Python, C++, MATLAB, Bash, Lua, SQL, MPI, OpenMP, BLAS/LAPACK, cuBLAS, Slurm
+  title: プログラミング・HPC
+  org: Julia, Python, C++, MATLAB, Bash, Lua, SQL, MPI, OpenMP, BLAS/LAPACK, cuBLAS, Slurm
+  source_hash: c8eabf59bd
+- en: ML & scientific computing | PyTorch, JAX, scikit-learn, pandas, FEniCS
+  title: 機械学習・科学技術計算
+  org: PyTorch, JAX, scikit-learn, pandas, FEniCS
+  source_hash: 9158f1d56e
+- en: Tools | Git, Linux, Vim, LaTeX, Simulink, GMAT, ROS 1/2
+  title: ツール
+  org: Git, Linux, Vim, LaTeX, Simulink, GMAT, ROS 1/2
+  source_hash: 7d8d1dff83
+- en: Languages | English (fluent), Japanese (native)
+  title: 言語
+  org: 英語（流暢）、日本語（母語）
+  source_hash: 93a03c2f12

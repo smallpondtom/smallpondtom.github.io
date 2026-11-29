@@ -1,0 +1,35 @@
+{%- comment -%}
+  A blog post preview. Usage: {% include post-card.html post=post featured=true %}
+  Shows a small language badge when the post is in the other language
+  (e.g. an English-only post listed on the Japanese blog).
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign plang = post.lang | default: "en" -%}
+{%- if plang == "ja" -%}
+  {%- assign minutes = post.content | strip_html | number_of_words: "cjk" | divided_by: 400 | at_least: 1 -%}
+{%- else -%}
+  {%- assign minutes = post.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+{%- endif -%}
+<article class="post-card{% if include.featured %} featured{% endif %}"{% if plang != lang %} lang="{{ plang }}"{% endif %}>
+  {%- if include.featured and post.image %}
+  <a class="post-card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async">
+  </a>
+  {%- endif %}
+  <div class="post-card-body">
+    <p class="meta">
+      {%- if include.featured %}<span class="badge">{{ t.latest_post }}</span>{% endif -%}
+      {%- if plang != lang %}<span class="lang-badge">{{ site.data.i18n[plang].lang_name }}</span>{% endif -%}
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: t.date_card }}</time>
+      <span>{{ t.min_read | replace: "%n", minutes }}</span>
+    </p>
+    <h3 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+    <p class="summary">{{ post.description | default: post.excerpt | strip_html | truncatewords: 45 }}</p>
+    {%- if post.tags.size > 0 %}
+    <ul class="tags" aria-label="{{ t.topics }}">{% for tag in post.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if include.featured %}
+    <a class="more-link" href="{{ post.url | relative_url }}">{{ t.read_post }} {% include icon.html name="arrow-right" %}</a>
+    {%- endif %}
+  </div>
+</article>

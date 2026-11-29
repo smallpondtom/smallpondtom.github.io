@@ -1,0 +1,45 @@
+# =============================================================================
+#  JAPANESE translations for _data/profile.yml
+# -----------------------------------------------------------------------------
+#  Only translated fields live here; everything else comes from the English file.
+#  `en:` is the English text this entry translates (must match exactly; if you
+#  change the English, re-run scripts/translate.rb or update `en:` by hand).
+#  Edit the Japanese freely. Leave `source_hash` alone: it records which English
+#  wording was translated so the script can tell when English changes.
+#  NOTE: scripts/translate.rb rewrites this file; comments below are not kept.
+# =============================================================================
+#  Optional: add a line `name_local: 小池 ○○` (your name in kanji/kana) to show it
+#  under your name on the Japanese home page.
+
+position: 博士（航空宇宙工学）
+affiliation: ジョージア工科大学
+location: 米国ジョージア州アトランタ
+credentials:
+- 博士（航空宇宙工学）— ジョージア工科大学
+- 修士（計算科学・工学）— ジョージア工科大学
+- 学士（航空宇宙工学）— パデュー大学
+tagline: 大規模力学系のシミュレーションを、高速・安定かつ物理的に忠実にするデータ駆動型の縮約モデルを研究しています。
+headshot_alt: Tomoki Koike のポートレート写真
+about:
+- ジョージア工科大学 航空宇宙工学科の研究者で、同大学で計算科学・工学の修士号も取得しました。ジョージア工科大学に来る前は、[パデュー大学](https://engineering.purdue.edu/AAE)で航空宇宙工学の学士号を取得しました。現在は [Elizabeth Qian 博士](https://www.elizabethqian.com/home)が率いる [Aerospace Computational Engineering (ACE) Lab](https://www.elizabethqian.com/research/ace-group) に所属し、流体力学、乱流、風力エネルギーのモデリングなどへの応用を見据えて、大規模力学系のためのデータ駆動型モデル縮約手法を開発しています。
+- 制御理論のバックグラウンドを活かし、高速なだけでなく*信頼できる*縮約モデル、すなわち安定性を考慮し、構造を保存し、逐次的に到着するデータからも学習できるモデルの構築に取り組んでいます。より速く、より安価で、物理的に正確なシミュレーションを実現し、デジタルツイン、sim-to-real、多数回の評価を要する工学設計への応用を目指しています。
+interests:
+- name: モデル縮約
+  detail: POD、オペレータ推論（OpInf）
+- name: 制御理論
+  detail: 安定性解析、安定なサロゲートモデリング
+- name: 乱択数値線形代数
+  detail: 乱択 SVD、乱択最小二乗法
+- name: 科学的機械学習
+  detail: 物理情報機械学習、ニューラルオペレータ
+- name: その他
+  detail: マルチフィデリティモデリング、逆問題
+source_hash:
+  position: dafc002767
+  affiliation: 0e749a2ed6
+  location: 625287b9b1
+  credentials: 605d989efc
+  tagline: 1075042a6a
+  headshot_alt: e431fec050
+  about: e585d50812
+  interests: 72af754629

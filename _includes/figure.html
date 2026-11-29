@@ -1,0 +1,12 @@
+{%- comment -%}
+  A captioned image for blog posts or pages.
+  Usage:
+    {% include figure.html src="assets/img/blog/my-plot.png" alt="Describe the image" caption="Figure 1. Text below the image." %}
+  Optional: width="70%" to make it narrower.
+{%- endcomment -%}
+<figure class="figure"{% if include.width %} style="max-width: {{ include.width }}"{% endif %}>
+  <img src="{{ include.src | relative_url }}" alt="{{ include.alt | default: include.caption | strip_html }}" loading="lazy" decoding="async">
+  {%- if include.caption %}
+  <figcaption>{{ include.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+  {%- endif %}
+</figure>

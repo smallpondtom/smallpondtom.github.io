@@ -1,40 +1,111 @@
-main:
-  - title: "PruneDeepONet"
-    description: An Interpretable Operator Learning with Hierarchical Sparsity, which is a neural operator framework combining DeepONet architecture with LassoNet-style hierarchical sparsity for automatic basis selection and improved interpretability.
-    image: ./assets/img/darcy_forward.png
-    link: https://github.com/smallpondtom/prunedeeponet
+# =============================================================================
+#  PROJECTS — software, side projects, demos. Shown in the order listed.
+# -----------------------------------------------------------------------------
+#  featured : true -> shown in "Featured Projects" on the home page (pick ~4)
+#  date     : free text, e.g. "2025" or "2023 – present"
+#  summary  : 1–2 sentences shown on the card
+#  details  : optional longer text (markdown), revealed on "More"
+#  links    : any of code / docs / demo / paper (leave out unused)
+# =============================================================================
 
-  - title: "PolyMORpy"
-    description: High-performance Python JAX implementation of PDE solvers for benchmark PDEs with a focus on model reduction with explicit matrix coefficients of polynomial-structured governing equations.
-    image: ./assets/img/kawahara_basic.png
-    link: https://github.com/smallpondtom/PolyMORpy
+- title: LiftAndLearn.jl
+  date: 2023 – present
+  featured: true
+  image: assets/img/LnL_logo.png
+  summary: >-
+    A Julia package for non-intrusive model reduction, implementing Operator Inference and
+    Lift & Learn. Includes energy-preserving and stability-aware variants used in my research.
+  tags: [Julia, operator inference, model reduction]
+  links:
+    code: https://github.com/smallpondtom/LiftAndLearn.jl
+    docs: https://smallpondtom.github.io/LiftAndLearn.jl/stable/
 
-  - title: "LiftAndLearn.jl"
-    description: "Julia package of the nonlinear non-intrusive model reductions methods including Operator Inference and Lift & Learn"
-    image: ./assets/img/LnL_logo.png
-    link: https://smallpondtom.github.io/LiftAndLearn.jl/stable/
+- title: PruneDeepONet
+  date: 2025
+  featured: true
+  image: assets/img/darcy_forward.png
+  summary: >-
+    Interpretable operator learning that combines the DeepONet architecture with LassoNet-style
+    hierarchical sparsity. The network automatically selects its own basis, improving
+    interpretability without sacrificing accuracy.
+  details: >-
+    Won the **Social Media Bonus Award** at the 1st Virtual Tesseract Hackathon by Pasteur Labs
+    (Jan 2026): 32% better generalization than the baseline with ~80% fewer bases. If you're
+    interested in turning this into a full research project, please get in touch — I'm happy to
+    collaborate.
+  tags: [neural operators, sparsity, PyTorch, award]
+  links:
+    code: https://github.com/smallpondtom/prunedeeponet
 
-  - title: "UniqueKronecker.jl"
-    description: "Toolset of the unique Kronecker product operations written in Julia"
-    image: ./assets/img/uniquekronecker_logo.png
-    link: https://smallpondtom.github.io/UniqueKronecker.jl/stable/
+- title: SketchySVD.jl
+  date: 2025
+  featured: false
+  summary: >-
+    A state-of-the-art randomized (sketching-based) SVD written in Julia, with strong memory and
+    computational efficiency for large matrices.
+  tags: [Julia, randomized NLA, SVD]
+  links:
+    code: https://github.com/smallpondtom/SketchySVD.jl
 
-  - title: "Polynomial Model Reduction Dataset"
-    description: "A suite of polynomial partial differential equation datasets for research and development written in Julia"
-    image: ./assets/img/heat2d.gif
-    link: https://smallpondtom.github.io/PolynomialModelReductionDataset.jl/stable/
+- title: PolyMORpy
+  date: 2025
+  featured: true
+  image: assets/img/kawahara_basic.png
+  summary: >-
+    High-performance JAX solvers for benchmark PDEs, built for model reduction. Exposes the explicit
+    matrix coefficients of polynomial-structured governing equations.
+  tags: [Python, JAX, PDEs]
+  links:
+    code: https://github.com/smallpondtom/PolyMORpy
 
-  - title: "Sequential Quantile Estimator"
-    description: "Julia implementation of several different numerical algorithms to compute the quantiles of data sequentially without storing the data"
-    image: ./assets/img/sequential_quantile.png
-    link: https://github.com/smallpondtom/SequentialQuantileEstimator.jl
+- title: Polynomial Model Reduction Dataset
+  date: 2023 – present
+  featured: true
+  image: assets/img/heat2d.gif
+  summary: >-
+    A suite of polynomial PDE datasets and full-order models for model reduction research.
+    Written in Julia with documented, reproducible benchmarks.
+  tags: [Julia, datasets, benchmarks]
+  links:
+    code: https://github.com/smallpondtom/PolynomialModelReductionDataset.jl
+    docs: https://smallpondtom.github.io/PolynomialModelReductionDataset.jl/stable/
 
-  - title: "My dotfiles"
-    description: "Dotfiles for Neovim, Tmux, Vim, Zsh, and Alacritty"
-    image: ./assets/img/neovim.png
-    link: https://github.com/smallpondtom/dotfiles
+- title: UniqueKronecker.jl
+  date: 2024
+  image: assets/img/uniquekronecker_logo.png
+  summary: >-
+    Tools for the unique Kronecker product, which removes redundant terms in polynomial
+    operators. Useful for compact quadratic and cubic reduced-order models.
+  tags: [Julia, linear algebra]
+  links:
+    code: https://github.com/smallpondtom/UniqueKronecker.jl
+    docs: https://smallpondtom.github.io/UniqueKronecker.jl/stable/
 
-  - title: "Python Nonlinear Systems"
-    description: "Nonlinear dynamics analysis python tool. Features include phase plots, duffing system, bifurcation, nonlinear approximation methods, etc."
-    image: ./assets/img/invPendVertExcite_phasePlane.png
-    link: https://github.com/smallpondtom/pNLsys
+- title: Sequential Quantile Estimator
+  date: 2024
+  image: assets/img/sequential_quantile.png
+  summary: >-
+    Julia implementations of several algorithms that estimate quantiles of a data stream
+    sequentially, without storing the data.
+  tags: [Julia, streaming, statistics]
+  links:
+    code: https://github.com/smallpondtom/SequentialQuantileEstimator.jl
+
+- title: Python Nonlinear Systems
+  date: 2021
+  image: assets/img/invPendVertExcite_phasePlane.png
+  summary: >-
+    A Python toolkit for nonlinear dynamics: phase portraits, the Duffing oscillator,
+    bifurcations, and perturbation-based approximation methods.
+  tags: [Python, nonlinear dynamics]
+  links:
+    code: https://github.com/smallpondtom/pNLsys
+
+- title: dotfiles
+  date: 2024
+  image: assets/img/neovim.png
+  summary: >-
+    My configuration for Neovim, tmux, Vim, Zsh, and Alacritty.
+  tags: [tooling]
+  links:
+    code: https://github.com/smallpondtom/dotfiles

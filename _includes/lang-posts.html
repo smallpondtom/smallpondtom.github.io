@@ -1,0 +1,17 @@
+{%- comment -%}
+  Builds `lang_posts`: the blog posts to list for the current language, newest first.
+    - posts written in this language
+    - plus posts in the other language that have NO translation (shown with a badge)
+  A Japanese post is a translation of an English one when both files have the same
+  name, e.g. _posts/2026-11-29-hello-world.md and _posts/ja/2026-11-29-hello-world.md.
+{%- endcomment -%}
+{%- assign lang_posts = "" | split: "" -%}
+{%- for p in site.posts -%}
+  {%- assign plang = p.lang | default: "en" -%}
+  {%- if plang == lang -%}
+    {%- assign lang_posts = lang_posts | push: p -%}
+  {%- else -%}
+    {%- assign twin = site.posts | where: "slug", p.slug | where: "lang", lang | first -%}
+    {%- unless twin -%}{%- assign lang_posts = lang_posts | push: p -%}{%- endunless -%}
+  {%- endif -%}
+{%- endfor -%}

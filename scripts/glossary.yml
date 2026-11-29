@@ -1,0 +1,70 @@
+# =============================================================================
+#  Preferred Japanese terms. scripts/translate.rb sends this list to Claude so
+#  new translations use the same words as the rest of the site.
+#  Edit freely — e.g. if you prefer 「モデル低次元化」 over 「モデル縮約」.
+#  Terms in `keep` are never translated.
+# =============================================================================
+
+terms:
+  model reduction: モデル縮約
+  model order reduction: モデル縮約
+  reduced-order model: 縮約モデル
+  reduced model: 縮約モデル
+  surrogate model: サロゲートモデル
+  Operator Inference: オペレータ推論（OpInf）
+  data-driven: データ駆動型
+  non-intrusive: 非侵入型
+  dynamical system: 力学系
+  stability: 安定性
+  stability region: 安定領域
+  Lyapunov function: リアプノフ関数
+  turbulent channel flow: 乱流チャネル流
+  turbulence: 乱流
+  manifold: 多様体
+  dimensionality reduction: 次元削減
+  randomized numerical linear algebra: 乱択数値線形代数
+  randomized SVD: 乱択 SVD
+  least squares: 最小二乗法
+  scientific machine learning: 科学的機械学習
+  physics-informed machine learning: 物理情報機械学習
+  neural operator: ニューラルオペレータ
+  neural network: ニューラルネットワーク
+  multifidelity: マルチフィデリティ
+  inverse problem: 逆問題
+  digital twin: デジタルツイン
+  many-query: 多数回評価
+  energy-preserving: エネルギー保存型
+  degrees of freedom: 自由度
+  preprint: プレプリント
+  accepted: 採録決定
+  oral presentation: 口頭発表
+  Georgia Institute of Technology: ジョージア工科大学
+  Georgia Tech: ジョージア工科大学
+  Purdue University: パデュー大学
+
+keep:
+  - POD
+  - SVD
+  - OpInf
+  - EP-OpInf
+  - LyapInf
+  - SparseModesNet
+  - PruneDeepONet
+  - DeepONet
+  - LassoNet
+  - Streaming OpInf
+  - Greedy-OPM
+  - MF-OpInf
+  - ROME
+  - arXiv
+  - BibTeX
+  - Julia
+  - Python
+  - JAX
+  - PyTorch
+  - Aerospace Computational Engineering (ACE) Lab
+  - National Laboratory of the Rockies
+  - GE Aerospace Research
+  - Nokia Bell Labs
+  - Pasteur Labs
+  - paper titles, software names, people's names, conference names

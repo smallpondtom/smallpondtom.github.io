@@ -1,0 +1,35 @@
+# =============================================================================
+#  JAPANESE translations for _data/publications.yml
+# -----------------------------------------------------------------------------
+#  Only translated fields live here; everything else comes from the English file.
+#  `en:` is the English text this entry translates (must match exactly; if you
+#  change the English, re-run scripts/translate.rb or update `en:` by hand).
+#  Edit the Japanese freely. Leave `source_hash` alone: it records which English
+#  wording was translated so the script can tell when English changes.
+#  NOTE: scripts/translate.rb rewrites this file; comments below are not kept.
+# =============================================================================
+
+- en: Multifidelity Operator Inference for Non-intrusive Model Reduction under Data Scarcity
+  summary: MF-OpInf は、少数の高忠実度スナップショットを、より粗い離散化から得られる豊富な低忠実度データで補い、マルチフィデリティ線形回帰によって縮約オペレータを推定します。同じ計算予算のもとで、高忠実度データのみを用いるオペレータ推論よりも高い精度で PDE の解を予測します。
+  source_hash: af6bae0c56
+- en: SparseModesNet for Coupled Thermal-Hydraulic-Mechanical Systems in Heterogeneous Porous Media
+  summary: 少数の POD モードを選択し、ニューラルネットワークで非線形に復元する SparseModesNet を、地熱システムにおける熱・水・力学（THM）連成シミュレーションに適用しました。同じ縮約次元で、不均質媒体、亀裂ネットワーク、Utah FORGE に基づく3次元形状のいずれにおいても POD を上回る精度を示します。
+  source_hash: 4931f8490e
+- en: Greedy Orthogonal Polynomial Manifolds with Lipschitz Control for Dimensionality Reduction and Reduced Modeling
+  summary: Greedy-OPM は、訓練データ上で正規直交な特徴量を用いて多項式多様体のデコーダを構成し、エンコーダのモードと多項式項を貪欲法で同時に選択します。デコーダのリプシッツ定数に上限を課すことで、高い再構成精度を保ちながら汎化性能を向上させます。
+  source_hash: 47d7c6b5e2
+- en: Sparse POD Mode Selection and Manifold Dimensionality Reduction with Neural Networks
+  summary: SparseModesNet は、線形の POD エンコーダと LassoNet に基づくニューラルネットワークのデコーダを組み合わせ、有益なモードの選択と非線形写像の学習を同時に行います。摩擦レイノルズ数 Re<sub>τ</sub> = 5200 の乱流チャネル流において、既存の多項式多様体手法と比べて再構成誤差を 51–78% 削減しました。
+  note: 採録決定
+  source_hash: ac4fede47b
+- en: Streaming Operator Inference for Model Reduction of Large-Scale Dynamical Systems
+  summary: Streaming OpInf は、逐次的に到着するデータからインクリメンタル SVD と再帰的最小二乗法を用いて縮約モデルを学習するため、データ全体をメモリに保持する必要がありません。大規模な乱流チャネル流において、バッチ型の OpInf と同等の精度を保ちつつ、必要メモリを 99% 以上削減しました。
+  source_hash: b42ca04bfc
+- en: Physics-Informed Machine Learning for Characterizing System Stability
+  summary: LyapInf は、系をブラックボックスとして扱い、Zubov 方程式の残差を最小化することで、軌道データから二次形式のリアプノフ関数を推定します。支配方程式を知らなくても、安定領域の楕円体による推定が得られます。
+  note: 口頭発表
+  source_hash: 3dbe116c00
+- en: Energy-Preserving Reduced Operator Inference for Efficient Design and Control
+  summary: EP-OpInf は、多くの流体の PDE に見られる二次非線形項のエネルギー保存構造を制約付き最適化によって課しながら、データから縮約モデルを学習します。粘性 Burgers 方程式と倉本–シバシンスキー方程式で有効性を示しました。
+  note: 口頭発表
+  source_hash: dbc2133219

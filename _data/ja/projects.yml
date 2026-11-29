@@ -1,0 +1,39 @@
+# =============================================================================
+#  JAPANESE translations for _data/projects.yml
+# -----------------------------------------------------------------------------
+#  Only translated fields live here; everything else comes from the English file.
+#  `en:` is the English text this entry translates (must match exactly; if you
+#  change the English, re-run scripts/translate.rb or update `en:` by hand).
+#  Edit the Japanese freely. Leave `source_hash` alone: it records which English
+#  wording was translated so the script can tell when English changes.
+#  NOTE: scripts/translate.rb rewrites this file; comments below are not kept.
+# =============================================================================
+
+- en: LiftAndLearn.jl
+  summary: オペレータ推論（Operator Inference）と Lift & Learn を実装した、非侵入型モデル縮約のための Julia パッケージです。研究で用いたエネルギー保存型・安定性考慮型の手法も含みます。
+  source_hash: e0ec0f7144
+- en: PruneDeepONet
+  summary: DeepONet のアーキテクチャに LassoNet 型の階層的スパース性を組み合わせた、解釈可能なオペレータ学習です。ネットワーク自身が基底を自動で選択し、精度を損なわずに解釈性を高めます。
+  details: Pasteur Labs 主催の第1回 Virtual Tesseract Hackathon（2026年1月）で **Social Media Bonus Award** を受賞しました（ベースライン比で汎化性能が 32% 向上、基底数を約 80% 削減）。本格的な研究に発展させることに興味のある方は、ぜひご連絡ください。共同研究を歓迎します。
+  source_hash: 7ef218c387
+- en: SketchySVD.jl
+  summary: Julia で実装した最先端の乱択（スケッチベース）SVD です。大規模な行列に対して優れたメモリ効率と計算効率を発揮します。
+  source_hash: e02c0fa715
+- en: PolyMORpy
+  summary: モデル縮約向けに設計した、JAX によるベンチマーク PDE の高性能ソルバー群です。多項式構造をもつ支配方程式の係数行列を明示的に取り出せます。
+  source_hash: 2a1e4d2d30
+- en: Polynomial Model Reduction Dataset
+  summary: モデル縮約研究のための多項式 PDE データセットと全次元モデルのスイートです。Julia で実装し、ドキュメント付きの再現可能なベンチマークを提供します。
+  source_hash: d0ed7448cc
+- en: UniqueKronecker.jl
+  summary: 多項式オペレータの冗長な項を取り除く「ユニーク・クロネッカー積」のためのツール群です。コンパクトな二次・三次の縮約モデルの構築に役立ちます。
+  source_hash: 28050ce8df
+- en: Sequential Quantile Estimator
+  summary: データを保存せずに、データストリームの分位点を逐次的に推定する複数のアルゴリズムの Julia 実装です。
+  source_hash: 3714e26699
+- en: Python Nonlinear Systems
+  summary: 相図、Duffing 振動子、分岐、摂動法に基づく近似手法などを扱う、非線形力学のための Python ツールキットです。
+  source_hash: 451776ffe4
+- en: dotfiles
+  summary: Neovim、tmux、Vim、Zsh、Alacritty の設定ファイルです。
+  source_hash: f982e01e27

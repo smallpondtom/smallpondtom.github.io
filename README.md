@@ -1,194 +1,278 @@
-# The Minimal Light Theme
+# smallpondtom.github.io
 
-[![LICENSE](https://img.shields.io/github/license/yaoyao-liu/minimal-light?style=flat-square&logo=creative-commons&color=EF9421)](https://github.com/yaoyao-liu/minimal-light/blob/main/LICENSE)
+Personal academic website of Tomoki Koike, built with [Jekyll](https://jekyllrb.com) (a static-site
+generator that GitHub Pages supports natively) and plain HTML/CSS/JS. There's no Node.js, no
+framework, and no build tools to learn.
 
-\[[Demo the theme](https://minimal-light-theme.yliu.me/)\]  \[[简体中文](https://github.com/yaoyao-liu/minimal-light/blob/master/README_zh_Hans.md) | [繁體中文](https://github.com/yaoyao-liu/minimal-light/blob/master/README_zh_Hant.md) | [Deutsche](https://github.com/yaoyao-liu/minimal-light/blob/master/README_de.md)\]
- 
-*This is the source code of my homepage. I build this website based on [minimal](https://github.com/orderedlist/minimal).*
-<br>
-*Feel free to use and share the source code anywhere you like.*
+> **The one-sentence mental model:** you edit text files (`.yml` for content, `.md` for blog posts),
+> Jekyll stitches them into HTML pages, and GitHub publishes the result every time you push.
 
-The latest version of my homepage is available here: [[link](https://github.com/yaoyao-liu/yaoyao-liu.github.io)]
-<br>
-An improved vision from [@Xiao-Chenguang](https://github.com/Xiao-Chenguang): [[link](https://github.com/Xiao-Chenguang/minimal-light)]
+---
 
-## Developing 
+## 1. Where things live
 
 ```
-chruby ruby-3.4.1  # switch to appropriate ruby version
-bundle exec jekyll server
+_data/                  ← YOUR CONTENT (edit these most of the time)
+  profile.yml           name, one-line bio, about paragraphs, interests, links, headshot
+  news.yml              short news items on the home page
+  publications.yml      papers (featured: true → shown on the home page)
+  projects.yml          software / projects (featured: true → home page)
+  experience.yml        CV timeline: education, roles, talks, awards, skills
+  navigation.yml        top navigation bar (English + Japanese labels)
+  i18n.yml              the site's own words (buttons, headings) in English and Japanese
+  ja/                   ← JAPANESE translations of the files above (see section 6)
+
+_posts/                 ← BLOG POSTS, one Markdown file per post
+  ja/                   Japanese posts (same file name = translation of the English post)
+assets/
+  img/                  images (put blog images in assets/img/blog/)
+  files/                downloadable files, e.g. curriculum_vitae.pdf
+  css/main.css          all styling. Colors & fonts are at the very top.
+  js/main.js            dark-mode toggle, mobile menu, copy buttons
+
+index.html              home page layout (pulls from _data/)
+pages/                  Publications, Projects, CV, and Blog pages (English)
+ja/                     the same pages in Japanese (just titles; bodies are shared)
+scripts/translate.rb    drafts Japanese translations with Claude (section 6)
+_layouts/ _includes/    reusable HTML building blocks (rarely need touching)
+_config.yml             site settings (URL, analytics, plugins)
+.github/workflows/      the script GitHub runs to publish the site
 ```
 
-## Features
+**Rule of thumb:** if you're changing *what* the site says, look in `_data/` or `_posts/`.
+If you're changing *how it looks*, look in `assets/css/main.css`.
 
-- Simple and elegant personal homepage theme
-- Jekyll theme, automatically deployed by GitHub Pages
-- Basic search engine optimization
-- Mobile friendly
-- Supporting Markdown 
-- Supporting dark mode
+---
 
-## Project Architecture
+## 2. One-time setup on your Mac
 
-```
-.
-├── _data                    
-|   └── publications.yml                      # the YAML file for publications
-├── _includes                    
-|   ├── publications.md                       # the Markdown file for publications
-|   └── services.md                           # the Markdown file for services
-├── _layouts                  
-|   └── homepage.html                         #  the html template for the homepage 
-├── _sass
-|   ├── minimal-light.scss                    #  this file will be compiled into a CSS file to control the style of the page              
-|   └── minimal-light-no-dark-mode.scss       #  this file is similar to minimal-light.scss with the dark mode disabled
-├── assets                                    #  some files
-├── html_source_file                          #  compiled HTML files
-├── .gitignore                                #  this file specifies intentionally untracked files that Git should ignore
-├── CNAME                                     #  the custom domain, will be used by GitHub page sevice
-├── Gemfile                                   #  a RubyGems related file
-├── LICENSE                                   #  the license file
-├── README.md                                 #  the readme file (English)
-├── README_de.md                              #  the readme file (German)
-├── README_zh_Hans.md                         #  the readme file (Simplified Chinese)
-├── README_zh_Hant.md                         #  the readme file (Traditional Chinese)
-├── _config.yml                               #  the Jekyll configuration file, including some options of the page  
-└── index.md                                  #  the content of the index page, using Markdown
+You need **Ruby** (the language Jekyll is written in). macOS ships an old Ruby (2.6) that's too old
+and shouldn't be modified, so install a separate one with [Homebrew](https://brew.sh) (already on your Mac).
+
+```bash
+# 1) Install Ruby 3.3 (this doesn't touch the system Ruby)
+brew install ruby@3.3
+
+# 2) Put it first on your PATH so `ruby`/`bundle` use it. Run once, then open a new terminal.
+echo 'export PATH="/opt/homebrew/opt/ruby@3.3/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+
+# 3) Check: should print "ruby 3.3.x"
+ruby -v
+
+# 4) Install Jekyll and plugins for this project (into ./vendor, which is git-ignored)
+cd ~/Dev/personal/smallpondtom.github.io
+bundle config set --local path vendor/bundle
+bundle install
 ```
 
-## Getting Started
+> Steps 1 and 4 have already been done on this machine. You only need step 2 (the PATH line).
 
-This template can be used in the following two ways: 
-- **Using with the GitHub Pages Service.** GitHub will provide you with a server to generate and host web pages.
-- **Using locally with Jekyll.** You may install Jekyll on your own computer and generate static web pages (i.e., HTML files) with this template. After that, you may upload the HTML files to your server.
+---
 
-The detailed instructions are available below.
+## 3. Preview the site locally (live reload)
 
+```bash
+cd ~/Dev/personal/smallpondtom.github.io
+bundle exec jekyll serve --livereload
+```
 
-### Using with the GitHub Pages Service
+Open **http://localhost:4000**. Leave the command running. Every time you save a file, the page
+rebuilds and the browser refreshes by itself. Press **Ctrl+C** to stop.
 
-There are two ways to use this template on GitHub:
+Good to know:
 
-#### Fork this repository
-- Fork this repository (or [use this repository as a template](https://docs.github.com/en/github/creating-cloning-and-archiving-repositories/creating-a-repository-from-a-template)) and change the name to `your-username.github.io`.
+- Changes to **`_config.yml`** need a restart (Ctrl+C, then run the command again).
+- To preview **draft posts** that aren't published yet: put them in a `_drafts/` folder and add `--drafts`.
+- If something looks broken, the terminal running `jekyll serve` prints the error, usually a YAML
+  indentation problem or a missing quote. See *Troubleshooting* below.
 
-- Enable the GitHub pages for that repository following the steps [here](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site#creating-your-site).
+---
 
-#### Using this repository as a remote theme
-To use this theme, add the following to your repository's `_config.yml`:
+## 4. Publish to GitHub Pages
+
+The site builds and deploys automatically through **GitHub Actions** (`.github/workflows/pages.yml`).
+
+**One-time switch:** on GitHub, open the repo → **Settings → Pages → Build and deployment → Source**
+and choose **GitHub Actions**. (Your repo previously used "Deploy from a branch" with a remote theme.)
+
+Then, every time you want to publish:
+
+```bash
+git add -A
+git commit -m "Update publications"
+git push
+```
+
+Watch progress under the repo's **Actions** tab. In about 1–2 minutes the site is live at
+**https://smallpondtom.github.io**. If a deploy fails, click the red ❌ run to see the error.
+
+---
+
+## 5. Everyday editing recipes
+
+### Add a publication
+Open `_data/publications.yml`, copy an existing block (from `- title:` down to the next `- title:`),
+paste it at the **top**, and edit. Set `featured: true` to show it on the home page (the home page
+shows up to 4 featured papers). Unused links can simply be deleted.
 
 ```yaml
-remote_theme: yaoyao-liu/minimal-light
+- title: My New Paper
+  authors: "**Tomoki Koike** and Elizabeth Qian"
+  venue: Journal of Computational Physics
+  venue_short: JCP
+  date: Mar 2027
+  year: 2027
+  featured: true
+  image: assets/img/my_new_paper.png
+  summary: One or two sentences about the contribution.
+  tags: [operator inference, stability]
+  links:
+    paper: https://doi.org/...
+    code: https://github.com/smallpondtom/...
+  bibtex: |-
+    @article{koike2027new,
+      title = {My New Paper},
+      ...
+    }
 ```
 
-Please note that adding the above line will directly apply all the default settings in this repository to yours.
+### Add a project
+Same idea in `_data/projects.yml`. Mark ~4 projects `featured: true` for the home page.
 
-If you hope to edit any files (e.g., `index.md`), you still need to copy them to your repository.
+### Update your CV timeline
+Edit `_data/experience.yml`. Entries with `highlight: true` also appear on the home page.
+Replace `assets/files/curriculum_vitae.pdf` with your latest PDF (keep the same filename, or
+update `cv:` in `_data/profile.yml`).
 
-### Using Locally with Jekyll
+### Add news
+Add a line at the top of `_data/news.yml`. Change `show_on_home` to show more or fewer items.
 
-First, install [Ruby](https://www.ruby-lang.org/en/) and [Jekyll](https://jekyllrb.com/). The install instructions can be found here: <https://jekyllrb.com/docs/installation/#guides>
+### Add or replace images
+1. Drop the file into `assets/img/` (or `assets/img/blog/` for posts).
+2. Reference it by path, e.g. `image: assets/img/my_figure.png`.
 
-Then, clone this repository:
+Keep images web-sized: **~1600px wide is plenty**, ideally under ~500 KB. On a Mac you can shrink one with:
 
 ```bash
-git clone https://github.com/yaoyao-liu/minimal-light.git
-cd minimal-light
+sips -Z 1600 -s format jpeg -s formatOptions 82 big_figure.png --out assets/img/my_figure.jpg
 ```
-Install and run:
 
-```bash
-bundle install
-bundle add webrick
-bundle exec jekyll server
+### Write a blog post
+Create a file in `_posts/` named **`YYYY-MM-DD-short-title.md`**, e.g. `_posts/2027-01-15-streaming-svd.md`:
+
+```markdown
+---
+title: "Streaming SVD in 10 minutes"
+description: One-sentence preview shown on the blog list and home page.
+tags: [numerical linear algebra]
+math: true            # only if you use LaTeX
+image: assets/img/blog/streaming-svd.png   # optional cover image
+---
+
+Your text in **Markdown**. Inline math: $Ax = b$. Display math:
+
+$$ \min_x \|Ax - b\|_2 $$
+
+{% include figure.html src="assets/img/blog/plot.png" caption="Figure 1. A caption." %}
 ```
-View the live page using `localhost`:
-<http://localhost:4000>. You can get the HTML files in `_site` folder.
 
-### Using the HTML version
+The newest post is automatically highlighted on the home page. See
+`_posts/2026-11-29-hello-world.md` for a full example with code, math, quotes, and figures.
+(Feel free to delete it once you've written your own.)
 
-The compiled HTML files are available in the `html_source_file` folder. If you don't like Jekyll, you may directly edit and use the HTML version.
+### Change colors or fonts
+Everything is defined at the top of `assets/css/main.css` under **DESIGN TOKENS**:
+`--bg`, `--text`, `--accent`, … for light mode, and the same names again for dark mode.
+Dark mode is the default for visitors (set by `data-theme="dark"` in `_layouts/default.html`; the
+toggle button lets them switch to light). Fonts are `--font-body` (JetBrains Mono), `--font-head` (Raleway), and `--font-serif`
+(Source Serif 4). For a serif font in blog posts, set `--font-prose: var(--font-serif);`.
 
-## Customizing
+### Change the navigation bar
+Edit `_data/navigation.yml`.
 
-### Configuration variables
+---
 
-The Minimal Light theme will respect the following variables, if set in your site's `_config.yml`:
+## 6. The Japanese version (日本語版)
 
-  ```yaml
-# Basic Information 
-title: Your Name
-position: Ph.D. Student
-affiliation: Your Affiliation
-email: yourname (at) example.edu
+The site has a Japanese copy under **/ja/** (e.g. `smallpondtom.github.io/ja/`). The
+**日本語 / EN** button in the top bar switches language, stays on the same page, and is remembered
+for next time, just like the dark-mode button.
 
-# Search Engine Optimization (SEO)
-# The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: minimal light
-description: The Minimal Light is a simple and elegant jekyll theme for academic personal homepage.
-canonical: https://minimal-light-theme.yliu.me/
+### How it works
+- English content stays where it is (`_data/*.yml`, `_posts/`).
+- Japanese lives in **`_data/ja/*.yml`**, which holds **only the translated fields**. Each entry's
+  `en:` line is the English text it translates (a paper's title, a news item's text, …).
+- **Anything without a Japanese version is shown in English.** Nothing ever breaks: a new paper
+  simply appears in English on the Japanese site until it's translated.
+- Paper titles, authors, abstracts and BibTeX stay in English on purpose (academic norm);
+  summaries, news, your bio and the CV are translated.
+- The site's own words (buttons, headings) are in `_data/i18n.yml`; menu labels in `_data/navigation.yml`.
 
-# Links 
-# If you don't need one of them, you may delete the corresponding line.
-google_scholar: https://scholar.google.com/
-cv_link: assets/files/curriculum_vitae.pdf
-github_link: https://github.com/
-linkedin: https://www.linkedin.com/
-twitter: https://twitter.com/
+### Day-to-day workflow
+1. Edit the **English** as usual and preview. While `jekyll serve` runs, the terminal shows a reminder
+   like `Japanese: 2 item(s) not translated yet` whenever something lacks Japanese.
+2. See exactly what's missing (free, no API call):
+   ```bash
+   bundle exec ruby scripts/translate.rb --check
+   ```
+3. Let Claude draft the Japanese:
+   ```bash
+   bundle exec ruby scripts/translate.rb
+   ```
+4. Review it: `git diff _data/ja`, or open `http://localhost:4000/ja/`. Edit `_data/ja/*.yml` by hand
+   wherever you'd phrase it differently, then commit and push as usual.
 
-# Images (e.g., your profile picture and your website's favicon) 
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively. 
-avatar: ./assets/img/avatar.png
-favicon: ./assets/img/favicon.png
-favicon_dark: ./assets/img/favicon-dark.png
+Other options:
 
-# Footnote
-# You may use the option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
-enable_footnote: true
+| Command | What it does |
+| --- | --- |
+| `bundle exec ruby scripts/translate.rb --stale` | Also re-translates items whose **English changed** since they were translated (overwrites those Japanese entries) |
+| `bundle exec ruby scripts/translate.rb --mark-reviewed` | English changed but the Japanese is still fine (e.g. a typo fix): mark it up to date without re-translating |
+| `bundle exec ruby scripts/translate.rb --prune` | Remove Japanese entries whose English entry was deleted |
+| `bundle exec ruby scripts/translate.rb --post _posts/2027-01-15-my-post.md` | Translate a blog post into `_posts/ja/2027-01-15-my-post.md` (add `--force` to overwrite) |
 
-# Auto Dark Mode
-# You may use the option to disable the automatic dark theme
-auto_dark_mode: true
+Tips:
+- Preferred terms (e.g. モデル縮約, オペレータ推論) are in **`scripts/glossary.yml`**. Edit it to change
+  how the script words things.
+- You can always write or fix Japanese by hand, no script needed. For a new item, copy an existing
+  entry in `_data/ja/…`, paste the English text exactly into `en:`, and delete its `source_hash` line.
+- To show your name in kanji/kana under your romanized name on the Japanese home page, add
+  `name_local: …` to `_data/ja/profile.yml`.
+- A Japanese blog post is linked to its English version when both files have the **same file name**.
+  Posts that exist in only one language are listed on both blogs with a small language badge.
 
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Serif" # or "Sans Serif"
+### One-time setup for the translation script
+The script uses the **Claude API** (model `claude-opus-5-5`), which needs an API key and is billed
+per use. Translating a few news items or a paper summary costs a few cents; a long blog post
+somewhat more.
 
-# Google Analytics ID
-# Please remove this if you don't use Google Analytics
-google_analytics: UA-111540567-4
-  ```
-### Edit `index.md`
+1. Create an account and key at **https://console.anthropic.com** → *API Keys* → *Create Key*,
+   and add a payment method or credits under *Billing*.
+2. Save the key in your shell (replace the placeholder), then open a new terminal:
+   ```bash
+   echo 'export ANTHROPIC_API_KEY="sk-ant-...your key..."' >> ~/.zshrc
+   ```
+3. The `anthropic` Ruby gem is already in the `Gemfile` (only for this script; GitHub's build skips it).
+   If `bundle exec ruby scripts/translate.rb` says it's missing, run `bundle install`.
 
-Create `index.md` and add your personal information. It supports **Markdown** and **HTML** syntax.
+Keep the key private: never put it in a file inside this repository.
 
-### Edit included files
+---
 
-There are two markdown files included in `index.md`. They are `_includes/publications.md` and `_includes/service.md`, respectively. These two files also support **Markdown** and **HTML** syntax. If you don't hope to include these two files, you may remove the following lines in `index.md`:
-https://github.com/yaoyao-liu/minimal-light/blob/b38070cd0b6bce45d8a885f3828549af8f82b7cb/index.md?plain=1#L21-L23
+## 7. Troubleshooting
 
-If you hope to edit the publication list without changing the format, you may edit `_data/publications.yml`:
-https://github.com/yaoyao-liu/minimal-light/blob/77b1b3b31d4561091bcd739f37a2e1880e8b5ca5/_data/publications.yml#L3-L11
+| Symptom | Fix |
+| --- | --- |
+| `mapping values are not allowed in this context` | A YAML value contains `: `. Wrap the whole value in quotes, e.g. `org: "Georgia Tech (lecturer: Dr. X)"`. |
+| `did not find expected key` | Indentation is off. YAML uses **spaces, never tabs**; align with the block above. |
+| `bundle: command not found` or `ruby 2.6` shows up | The PATH line from step 2 isn't active. Open a new terminal or run `source ~/.zshrc`. |
+| Port 4000 already in use | Another server is running. Stop it, or use `bundle exec jekyll serve --port 4001`. |
+| Japanese page shows English text | That item has no translation yet (or its English changed). Run `bundle exec ruby scripts/translate.rb --check`. |
+| The site keeps jumping to the Japanese (or English) page | That's the remembered language choice. Click **EN** / **日本語** in the top bar to change it. |
+| Live site didn't change | Check the **Actions** tab for a failed run, then hard-refresh the browser (⌘⇧R). |
 
+---
 
-### Stylesheet
-
-If you'd like to add your own custom styles, you may edit `_sass/minimal-light.scss`.
-
-### Layouts
-
-If you'd like to change the theme's HTML layout, you may edit `_layout/homepage.html`.
-
-## License
-
-This work is licensed under a [Creative Commons Zero v1.0 Universal](https://github.com/yaoyao-liu/minimal-light/blob/master/LICENSE) License.
-
-## Acknowledgements
-
-Our project uses the source code from the following repositories:
-
-* [pages-themes/minimal](https://github.com/pages-themes/minimal)
-
-* [orderedlist/minimal](https://github.com/orderedlist/minimal)
-
-* [al-folio](https://github.com/alshedivat/al-folio)
+## Credits
+Design and code © Tomoki Koike. Fonts from Google Fonts. Math rendering by KaTeX.

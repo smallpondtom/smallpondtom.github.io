@@ -1,0 +1,42 @@
+# =============================================================================
+#  JAPANESE translations for _data/news.yml
+# -----------------------------------------------------------------------------
+#  Only translated fields live here; everything else comes from the English file.
+#  `en:` is the English text this entry translates (must match exactly; if you
+#  change the English, re-run scripts/translate.rb or update `en:` by hand).
+#  Edit the Japanese freely. Leave `source_hash` alone: it records which English
+#  wording was translated so the script can tell when English changes.
+#  NOTE: scripts/translate.rb rewrites this file; comments below are not kept.
+# =============================================================================
+
+items:
+- en: Two new preprints with collaborators — [Multifidelity Operator Inference](https://arxiv.org/abs/2611.13624) (to appear at AIAA SciTech 2027) and [SparseModesNet for coupled THM systems](https://arxiv.org/abs/2611.09616).
+  text: "[SparseModesNet](https://arxiv.org/abs/2605.27756) が SIAM Journal on Scientific Computing に採録されました！"
+  source_hash: '031648a0ff'
+- en: "[SparseModesNet](https://arxiv.org/abs/2605.27756) was accepted to the SIAM Journal on Scientific Computing!"
+  text: 共同研究による新しいプレプリントを2本公開しました：[Multifidelity Operator Inference](https://arxiv.org/abs/2611.13624)（AIAA SciTech 2027 で発表予定）と [SparseModesNet for coupled THM systems](https://arxiv.org/abs/2611.09616)。
+  source_hash: 1f157c409b
+- en: New preprint on [Greedy Orthogonal Polynomial Manifolds with Lipschitz control](https://arxiv.org/abs/2610.33784), with Benjamin Peherstorfer and Elizabeth Qian.
+  text: Benjamin Peherstorfer 氏、Elizabeth Qian 氏との共著で [Greedy Orthogonal Polynomial Manifolds with Lipschitz control](https://arxiv.org/abs/2610.33784) のプレプリントを公開しました。
+  source_hash: d73da052ac
+- en: Wrapped up my summer as a Probabilistic Design Fellow Intern at GE Aerospace Research.
+  text: GE Aerospace Research での Probabilistic Design Fellow インターンシップを終えました。
+  source_hash: c935bb39be
+- en: Presented SparseModesNet at WCCM-ECCOMAS 2026 in Munich, Germany.
+  text: ドイツ・ミュンヘンで開催された WCCM-ECCOMAS 2026 で SparseModesNet について発表しました。
+  source_hash: 2883ec8da6
+- en: Presented Streaming Operator Inference at ILAS 2026 and YMMOR 2026 in Blacksburg, VA.
+  text: 米国バージニア州ブラックスバーグで開催された ILAS 2026 と YMMOR 2026 で Streaming Operator Inference について発表しました。
+  source_hash: 24514b201a
+- en: PruneDeepONet won the Social Media Bonus Award at the 1st Virtual Tesseract Hackathon by Pasteur Labs.
+  text: Pasteur Labs 主催の第1回 Virtual Tesseract Hackathon で、PruneDeepONet が Social Media Bonus Award を受賞しました。
+  source_hash: 2d32ea9b0a
+- en: Presented LyapInf at AIAA SciTech 2026, and posted [Streaming Operator Inference](https://arxiv.org/abs/2601.12161) on arXiv.
+  text: AIAA SciTech 2026 で LyapInf について発表し、[Streaming Operator Inference](https://arxiv.org/abs/2601.12161) を arXiv で公開しました。
+  source_hash: 52ddac2588
+- en: Completed my summer internship at the National Laboratory of the Rockies (formerly NREL) in Golden, CO.
+  text: 米国コロラド州ゴールデンの National Laboratory of the Rockies（旧 NREL）での夏季インターンシップを修了しました。
+  source_hash: 82a28c67fe
+- en: Presented Lyapunov function inference (LyapInf) at SIAM MDS in Atlanta, GA.
+  text: ジョージア州アトランタで開催された SIAM MDS で、リアプノフ関数推論（LyapInf）について発表しました。
+  source_hash: 1dd3231ded

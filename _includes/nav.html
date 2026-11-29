@@ -1,0 +1,42 @@
+{%- assign profile = site.data.profile -%}
+<header class="site-header">
+  <a class="skip-link" href="#main">{{ t.skip }}</a>
+  <nav class="container nav" aria-label="Main">
+    <a class="brand" href="{{ lbase | append: '/' | relative_url }}" aria-label="{{ profile.name }}">
+      {%- assign parts = profile.name | split: " " -%}
+      <span>{{ parts.first }}</span><span>{{ parts.last }}</span>
+    </a>
+
+    <button class="nav-toggle icon-btn" type="button" aria-expanded="false" aria-controls="nav-menu"
+            aria-label="{{ t.menu_open }}" data-label-open="{{ t.menu_open }}" data-label-close="{{ t.menu_close }}">
+      <span class="when-closed">{% include icon.html name="menu" %}</span>
+      <span class="when-open">{% include icon.html name="close" %}</span>
+    </button>
+
+    <div class="nav-menu" id="nav-menu">
+      <ul class="nav-links">
+        {%- for item in site.data.navigation -%}
+          {%- assign item_url = lbase | append: item.url -%}
+          {%- assign is_current = false -%}
+          {%- unless item.url contains "#" -%}
+            {%- if page.url == item_url -%}{%- assign is_current = true -%}{%- endif -%}
+            {%- if item.url == "/blog/" and page.layout == "post" -%}{%- assign is_current = true -%}{%- endif -%}
+          {%- endunless %}
+          {%- if lang == "ja" and item.ja %}{% assign item_title = item.ja %}{% else %}{% assign item_title = item.title %}{% endif %}
+        <li><a href="{{ item_url | relative_url }}"{% if is_current %} aria-current="page"{% endif %}>{{ item_title }}</a></li>
+        {%- endfor %}
+      </ul>
+      <div class="nav-actions">
+        <a class="lang-toggle" href="{{ alt_url }}" hreflang="{{ other }}" lang="{{ other }}" data-lang="{{ other }}"
+           aria-label="{{ t.switch_aria }}" title="{{ t.switch_aria }}">{{ t.switch_label }}</a>
+        <button class="theme-toggle icon-btn" type="button" aria-label="{{ t.theme_toggle }}" title="{{ t.theme_toggle }}">
+          <span class="show-light">{% include icon.html name="moon" %}</span>
+          <span class="show-dark">{% include icon.html name="sun" %}</span>
+        </button>
+        <a class="btn btn-ink btn-sm" href="{{ profile.cv | relative_url }}" target="_blank" rel="noopener">
+          {% include icon.html name="download" %} {{ t.cv }}
+        </a>
+      </div>
+    </div>
+  </nav>
+</header>

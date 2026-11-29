@@ -1,0 +1,19 @@
+# Top navigation bar. Order here = order on screen.
+#   url   : English address, must start with "/" (the Japanese site adds "/ja" in front)
+#   title : English label
+#   ja    : Japanese label
+- title: About
+  ja: プロフィール
+  url: /#about
+- title: Publications
+  ja: 論文
+  url: /publications/
+- title: Projects
+  ja: プロジェクト
+  url: /projects/
+- title: CV
+  ja: 経歴
+  url: /cv/
+- title: Blog
+  ja: ブログ
+  url: /blog/

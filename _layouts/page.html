@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout for inner pages (Publications, Projects, CV, Blog).
+  Front matter: title, intro (optional one-liner under the title), eyebrow (optional small label)
+{%- endcomment -%}
+<header class="page-header">
+  <div class="container">
+    {%- if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.intro %}<p class="page-intro">{{ page.intro | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>{% endif %}
+  </div>
+</header>
+<div class="container page-content">
+  {{ content }}
+</div>

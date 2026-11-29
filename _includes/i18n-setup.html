@@ -1,0 +1,30 @@
+{%- comment -%}
+  Sets up language variables used by every template (included once by _layouts/default.html):
+    lang      "en" or "ja" (from the page's front matter; see defaults in _config.yml)
+    other     the other language
+    t         UI text for this language (_data/i18n.yml)
+    lbase     "" for English, "/ja" for Japanese (prefix for internal links)
+    tr_data   Japanese content overrides (_data/ja/), or nil on English pages
+    alt_url   address of this page in the other language
+    alt_exact true when that page really is a translation of this one
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- if lang == "ja" -%}
+  {%- assign other = "en" -%}{%- assign lbase = "/ja" -%}{%- assign tr_data = site.data.ja -%}
+{%- else -%}
+  {%- assign other = "ja" -%}{%- assign lbase = "" -%}{%- assign tr_data = nil -%}
+{%- endif -%}
+{%- assign t = site.data.i18n[lang] -%}
+
+{%- assign alt_page = nil -%}
+{%- if page.ref -%}
+  {%- assign alt_page = site.pages | where: "ref", page.ref | where: "lang", other | first -%}
+{%- elsif page.collection == "posts" -%}
+  {%- assign alt_page = site.posts | where: "slug", page.slug | where: "lang", other | first -%}
+{%- endif -%}
+{%- if alt_page -%}
+  {%- assign alt_url = alt_page.url | relative_url -%}{%- assign alt_exact = true -%}
+{%- else -%}
+  {%- assign alt_exact = false -%}
+  {%- if other == "ja" -%}{%- assign alt_url = "/ja/" | relative_url -%}{%- else -%}{%- assign alt_url = "/" | relative_url -%}{%- endif -%}
+{%- endif -%}

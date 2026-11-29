@@ -1,0 +1,15 @@
+{%- comment -%} Body of the CV page (English + Japanese). Content: _data/experience.yml {%- endcomment -%}
+{%- include i18n-setup.html -%}
+{%- assign profile = site.data.profile -%}
+<p class="cta-row top">
+  <a class="btn btn-ink" href="{{ profile.cv | relative_url }}" download>{% include icon.html name="download" %} {{ t.download_cv }}</a>
+</p>
+
+{%- for s in site.data.experience.sections %}
+  {%- assign ts = nil -%}
+  {%- if tr_data -%}{%- assign ts = tr_data.experience.sections | where: "en", s.title | first -%}{%- endif %}
+<section class="cv-section" aria-labelledby="cv-{{ s.title | slugify }}">
+  <h2 class="cv-heading" id="cv-{{ s.title | slugify }}">{{ ts.title | default: s.title }}</h2>
+  {% include timeline.html entries=s.entries %}
+</section>
+{%- endfor %}

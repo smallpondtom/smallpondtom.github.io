@@ -1,0 +1,11 @@
+{%- comment -%}
+  Left-column section label used on the home page.
+  Usage: {% include section-head.html num="01" title="About" link="/cv/" link_text="Full CV" %}
+{%- endcomment -%}
+<header class="section-head">
+  <p class="section-num" aria-hidden="true">{{ include.num }}</p>
+  <h2 id="{{ include.id | default: include.title | slugify }}-title">{{ include.title }}</h2>
+  {%- if include.link %}
+  <a class="more-link" href="{{ include.link | relative_url }}">{{ include.link_text | default: "View all" }} {% include icon.html name="arrow-right" %}</a>
+  {%- endif %}
+</header>

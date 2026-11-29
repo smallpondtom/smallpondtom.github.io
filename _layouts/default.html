@@ -1,0 +1,20 @@
+{%- include i18n-setup.html -%}
+<!doctype html>
+{%- comment -%}
+  data-theme="dark" makes dark mode the default for every visitor.
+  The toggle button still switches to light (and remembers the choice).
+  To follow each visitor's system setting instead, delete data-theme="dark".
+{%- endcomment %}
+<html lang="{{ lang }}" id="top" data-theme="dark">
+<head>
+  {% include head.html %}
+</head>
+<body class="{{ page.body_class }}">
+  {% include nav.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/main.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
+</body>
+</html>

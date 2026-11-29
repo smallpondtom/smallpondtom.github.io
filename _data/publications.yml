@@ -1,31 +1,322 @@
-main:
-    
-  - title: "Streaming Operator Inference for Model Reduction of Large-Scale Dynamical Systems"
-    authors: <Strong>Tomoki Koike</strong>, Prakash Mohan, Marc T. Henry de Frahan, Julie Bessac, and Elizabeth Qian
-    conference_short: ArXiv
-    conference: ArXiv
-    pdf: https://arxiv.org/pdf/2601.12161
-    page:
+# =============================================================================
+#  PUBLICATIONS — newest first.
+# -----------------------------------------------------------------------------
+#  Copy one block (from "- title:" down to the next "- title:") to add a paper.
+#
+#  title      : paper title
+#  authors    : markdown; wrap your own name in ** ** to bold it
+#  venue      : full venue name
+#  venue_short: short badge text, e.g. "AIAA SciTech", "arXiv", "SISC"
+#  year       : number, used for grouping on the Publications page
+#  featured   : true -> shown in "Selected Publications" on the home page (up to 4)
+#  image      : optional teaser figure (path under assets/img/)
+#  summary    : 1–2 sentences shown on the card
+#  abstract   : optional; revealed when the reader clicks "Abstract & BibTeX"
+#  tags       : list of keywords
+#  note       : optional highlight, e.g. "Oral presentation", "Accepted"
+#  links      : any of paper / arxiv / code / page / slides / video / poster
+#  bibtex     : optional; shown with a "Copy" button
+# =============================================================================
+
+- title: Multifidelity Operator Inference for Non-intrusive Model Reduction under Data Scarcity
+  authors: "Vivian Zhang, **Tomoki Koike**, Atticus Rex, and Elizabeth Qian"
+  venue: AIAA SciTech Forum 2027 · arXiv:2611.13624
+  venue_short: arXiv
+  date: Nov 2026
+  year: 2026
+  featured: false
+  image: assets/img/mfopinf_kse_field.jpg
+  summary: >-
+    MF-OpInf supplements scarce high-fidelity snapshots with abundant low-fidelity data from
+    coarser discretizations, estimating reduced operators by multifidelity linear regression.
+    For the same computational budget it predicts PDE solutions more accurately than
+    high-fidelity-only Operator Inference.
+  abstract: >-
+    Many-query analyses, in which a computational model is repeatedly evaluated, play an important
+    role in uncertainty quantification and optimization for engineering design. However, many-query
+    analyses can be prohibitively expensive when considering high-fidelity numerical models,
+    especially those governed by partial differential equations (PDEs). Surrogate modeling replaces
+    costly simulations with cheap approximations, enabling practical uncertainty quantification and
+    design workflows. Machine learning (ML) approaches to surrogate modeling have gained significant
+    traction in the development of surrogate models due to their non-intrusive nature; they do not
+    require access to the underlying simulation code. The Operator Inference (OpInf) approach, in
+    particular, fits reduced operators to state and corresponding time derivative data. However,
+    high-fidelity training data is scarce due to limited computational budgets, and OpInf models
+    trained on such scarce data often exhibit high variance, a critical liability in high-risk
+    engineering design. We propose Multifidelity Operator Inference (MF-OpInf), which reduces this
+    variance by supplementing scarce high-fidelity snapshots with abundant low-fidelity data drawn
+    from coarser discretizations of the same problem. MF-OpInf handles data across varying fidelity
+    levels by utilizing a multifidelity linear regression framework to estimate the reduced
+    operators. Numerical experiments on model PDE problems demonstrate that MF-OpInf predicts PDE
+    solution fields with higher accuracy compared to the high-fidelity-only OpInf with the same
+    computational budget.
+  tags: [operator inference, multifidelity, data scarcity]
+  links:
+    arxiv: https://arxiv.org/abs/2611.13624
+  bibtex: |-
+    @misc{zhang2026multifidelity,
+      title         = {Multifidelity Operator Inference for Non-intrusive Model Reduction under Data Scarcity},
+      author        = {Zhang, Vivian and Koike, Tomoki and Rex, Atticus and Qian, Elizabeth},
+      year          = {2026},
+      eprint        = {2611.13624},
+      archivePrefix = {arXiv}
+    }
+
+- title: SparseModesNet for Coupled Thermal-Hydraulic-Mechanical Systems in Heterogeneous Porous Media
+  authors: "Kapil Chawla, **Tomoki Koike**, Sanghyun Lee, and Julie Bessac"
+  venue: arXiv preprint arXiv:2611.09616
+  venue_short: arXiv
+  date: Nov 2026
+  year: 2026
+  featured: false
+  image: assets/img/sparsemodesnet_thm_pressure.jpg
+  summary: >-
+    Applies SparseModesNet, which selects a small set of POD modes and decodes them with a neural
+    network, to coupled thermo-hydro-mechanical geothermal simulations. For the same reduced
+    dimension it beats POD on heterogeneous media, fracture networks, and a 3D Utah FORGE geometry.
+  abstract: >-
+    Coupled thermo-hydro-mechanical (THM) models describe interactions among displacement, fluid
+    pressure, and temperature in geothermal systems. Fine-mesh simulations over many time steps are
+    costly, particularly with heterogeneous permeability and thermal conductivity or fracture
+    networks that alter fluid and heat transport. Proper orthogonal decomposition (POD) reduces the
+    number of unknowns but can require many modes because its reconstruction is linear. We apply
+    SparseModesNet to reconstruct coupled THM solutions using a small set of selected modes and a
+    neural-network nonlinear decoder. Starting from a larger collection of candidate modes,
+    SparseModesNet selects modes to reduce reconstruction error rather than simply retaining those
+    with the highest energy. We compare SparseModesNet with POD on three problems: a two-dimensional
+    heterogeneous medium, a two-dimensional connected fracture network, and a three-dimensional
+    geometry based on Utah FORGE fractures. We evaluate reconstructed displacement, pressure, and
+    temperature fields, as well as pressure- and temperature-based quantities of interest. We also
+    test temporal interpolation by training on a subset of snapshots and reconstructing omitted
+    snapshots within the same time interval. For the same reduced dimension, SparseModesNet achieves
+    smaller reconstruction errors than POD and accurately recovers the solution fields and selected
+    geothermal quantities of interest.
+  tags: [SparseModesNet, geothermal, porous media, neural networks]
+  links:
+    arxiv: https://arxiv.org/abs/2611.09616
+  bibtex: |-
+    @misc{chawla2026sparsemodesnet,
+      title         = {SparseModesNet for coupled thermal-hydraulic-mechanical system in heterogeneous porous media},
+      author        = {Chawla, Kapil and Koike, Tomoki and Lee, Sanghyun and Bessac, Julie},
+      year          = {2026},
+      eprint        = {2611.09616},
+      archivePrefix = {arXiv}
+    }
+
+- title: Greedy Orthogonal Polynomial Manifolds with Lipschitz Control for Dimensionality Reduction and Reduced Modeling
+  authors: "**Tomoki Koike**, Benjamin Peherstorfer, and Elizabeth Qian"
+  venue: arXiv preprint arXiv:2610.33784
+  venue_short: arXiv
+  date: Oct 2026
+  year: 2026
+  featured: true
+  image: assets/img/greedy_opm_burgers2d.jpg
+  summary: >-
+    Greedy-OPM builds polynomial-manifold decoders from features that are orthonormal on the
+    training data, greedily selecting encoder modes and polynomial terms together. A bound on the
+    decoder's Lipschitz constant improves generalization while keeping reconstruction accuracy high.
+  abstract: >-
+    Polynomial manifolds provide nonlinear low-dimensional representations through polynomial
+    decoders. We propose to represent the polynomial terms of the decoder using features that are
+    orthonormal on the training data. This empirical orthogonality enables a greedy algorithm,
+    Greedy-OPM, which jointly selects encoder modes and polynomial features while minimizing the
+    reconstruction error under a prescribed bound on the decoder's Lipschitz constant. Numerical
+    experiments show that this Lipschitz constraint improves generalization away from the training
+    data while retaining high reconstruction accuracy.
+  tags: [polynomial manifolds, dimensionality reduction, generalization]
+  links:
+    arxiv: https://arxiv.org/abs/2610.33784
+  bibtex: |-
+    @misc{koike2026greedy,
+      title         = {Greedy Orthogonal Polynomial Manifolds with Lipschitz Control for Dimensionality Reduction and Reduced Modeling},
+      author        = {Koike, Tomoki and Peherstorfer, Benjamin and Qian, Elizabeth},
+      year          = {2026},
+      eprint        = {2610.33784},
+      archivePrefix = {arXiv}
+    }
+
+- title: Sparse POD Mode Selection and Manifold Dimensionality Reduction with Neural Networks
+  authors: "**Tomoki Koike**, Prakash Mohan, Marc T. Henry de Frahan, Elizabeth Qian, and Julie Bessac"
+  venue: SIAM Journal on Scientific Computing (accepted) · arXiv:2605.27756
+  venue_short: SISC
+  date: May 2026
+  year: 2026
+  featured: true
+  note: Accepted
+  image: assets/img/sparsemodesnet_channel_u.jpg
+  summary: >-
+    SparseModesNet pairs a linear POD encoder with a LassoNet-based neural decoder that selects
+    informative modes and learns a nonlinear mapping at the same time. On turbulent channel flow at
+    Re<sub>τ</sub> = 5200 it reduces reconstruction error by 51–78% relative to polynomial manifold methods.
+  abstract: >-
+    Linear dimensionality reduction methods such as proper orthogonal decomposition (POD) make
+    high-dimensional data amenable to analysis by identifying the principal components, or modes,
+    that capture the most variance, or energy, in the data and constructing a low-dimensional
+    representation in the subspace they span. Such linear methods struggle, however, for data with
+    slowly decaying Kolmogorov n-widths, such as advection-dominated and turbulent flows, which
+    require many modes for accurate reconstruction; moreover, energy-based truncation can discard
+    low-energy modes needed to capture small-scale features. Recent nonlinear manifold methods using
+    polynomial mappings with alternating or greedy mode selection achieve better reconstruction with
+    fewer modes, but fix the form of the nonlinear mapping a priori, limiting expressivity. In
+    contrast, neural network (NN) manifolds offer greater expressivity yet employ energy-based
+    selection. We present SparseModesNet, a dimensionality reduction framework that employs linear
+    encoding and nonlinear NN decoding. The decoder leverages LassoNet, a method enforcing
+    hierarchical sparsity through a residual connection with a linear skip layer, to simultaneously
+    select informative modes and learn a nonlinear mapping that minimizes reconstruction error. On
+    benchmark advection-dominated and chaotic flows, SparseModesNet matches or exceeds
+    state-of-the-art performance. For turbulent channel flow at friction Reynolds number
+    Re_τ = 5200, our method reduces reconstruction error by 51–78% compared to existing polynomial
+    manifold methods while maintaining interpretability through physically meaningful mode selection.
+  tags: [SparseModesNet, nonlinear manifolds, turbulence, neural networks]
+  links:
+    arxiv: https://arxiv.org/abs/2605.27756
+  bibtex: |-
+    @misc{koike2026sparse,
+      title         = {Sparse POD Mode Selection and Manifold Dimensionality Reduction with Neural Networks},
+      author        = {Koike, Tomoki and Mohan, Prakash and de Frahan, Marc T. Henry and Qian, Elizabeth and Bessac, Julie},
+      year          = {2026},
+      eprint        = {2605.27756},
+      archivePrefix = {arXiv},
+      note          = {Accepted to SIAM Journal on Scientific Computing}
+    }
+
+- title: Streaming Operator Inference for Model Reduction of Large-Scale Dynamical Systems
+  authors: "**Tomoki Koike**, Prakash Mohan, Marc T. Henry de Frahan, Julie Bessac, and Elizabeth Qian"
+  venue: arXiv preprint arXiv:2601.12161
+  venue_short: arXiv
+  date: Jan 2026
+  year: 2026
+  featured: true
+  image: assets/img/streaming_opinf_uslice.jpg
+  summary: >-
+    Streaming OpInf learns reduced-order models from sequentially arriving data using
+    incremental SVD and recursive least squares, so the full dataset never has to sit in memory.
+    On a large-scale turbulent channel flow it matches batch OpInf accuracy while cutting memory
+    requirements by over 99%.
+  abstract: >-
+    Projection-based model reduction enables efficient simulation of complex dynamical systems by
+    constructing low-dimensional surrogate models from high-dimensional data. The Operator Inference
+    (OpInf) approach learns such reduced surrogate models through a two-step process: constructing a
+    low-dimensional basis via Singular Value Decomposition (SVD) to compress the data, then solving a
+    linear least-squares (LS) problem to infer reduced operators that govern the dynamics in this
+    compressed space, all without access to the underlying code or full model operators, i.e.,
+    non-intrusively. Traditional OpInf operates as a batch learning method, where both the SVD and LS
+    steps process all data simultaneously. This poses a barrier to deployment of the approach on
+    large-scale applications where dataset sizes prevent the loading of all data into memory at once.
+    Additionally, the traditional batch approach does not naturally allow model updates using new data
+    acquired during online computation. To address these limitations, we propose Streaming OpInf, which
+    learns reduced models from sequentially arriving data streams. Our approach employs incremental SVD
+    for adaptive basis construction and recursive LS for streaming operator updates, eliminating the
+    need to store complete data sets while enabling online model adaptation. The approach can flexibly
+    combine different choices of streaming algorithms for numerical linear algebra: we systematically
+    explore the impact of these choices both analytically and numerically to identify effective
+    combinations for accurate reduced model learning. Numerical experiments on benchmark problems and a
+    large-scale turbulent channel flow demonstrate that Streaming OpInf achieves accuracy comparable to
+    batch OpInf while reducing memory requirements by over 99% and enabling dimension reductions
+    exceeding 31,000x, resulting in orders-of-magnitude faster predictions.
+  tags: [operator inference, streaming, randomized NLA, turbulence]
+  links:
+    arxiv: https://arxiv.org/abs/2601.12161
     code: https://github.com/smallpondtom/StreamingOpInf
-    bibtex:
-    image: ./assets/img/u_slice_comparison_train_test_300.png
-  - title: "Physics-Informed Machine Learning for Characterizing System Stability"
-    authors: <Strong>Tomoki Koike</strong> and Elizabeth Qian
-    conference_short: AIAA SciTech
-    conference: AIAA SciTech Forum and Exposition, Jan. 2026
-    pdf: https://arc.aiaa.org/doi/10.2514/6.2026-1617
+  bibtex: |-
+    @misc{koike2026streaming,
+      title         = {Streaming Operator Inference for Model Reduction of Large-Scale Dynamical Systems},
+      author        = {Koike, Tomoki and Mohan, Prakash and de Frahan, Marc T. Henry and Bessac, Julie and Qian, Elizabeth},
+      year          = {2026},
+      eprint        = {2601.12161},
+      archivePrefix = {arXiv},
+      doi           = {10.48550/arXiv.2601.12161}
+    }
+
+- title: Physics-Informed Machine Learning for Characterizing System Stability
+  authors: "**Tomoki Koike** and Elizabeth Qian"
+  venue: AIAA SciTech Forum and Exposition, Jan. 2026
+  venue_short: AIAA SciTech
+  date: Jan 2026
+  year: 2026
+  featured: true
+  image: assets/img/lyapinf_pendulum.png
+  summary: >-
+    LyapInf infers a quadratic Lyapunov function from trajectory data by minimizing the residual of
+    the Zubov equation, treating the system as a black box. The result is an ellipsoidal estimate of
+    the stability region without knowledge of the governing equations.
+  abstract: >-
+    In the design and operation of complex dynamical systems, it is essential to ensure that all
+    state trajectories of the dynamical system converge to a desired equilibrium within a guaranteed
+    stability region. Yet, for many practical systems — especially in aerospace — this region cannot
+    be determined a priori and is often challenging to compute. One of the most common methods for
+    computing the stability region is to identify a Lyapunov function. A Lyapunov function is a
+    positive function whose time derivative along system trajectories is non-positive, which provides
+    a sufficient condition for stability and characterizes an estimated stability region. However,
+    existing methods of characterizing a stability region via a Lyapunov function often rely on
+    explicit knowledge of the system governing equations. In this work, we present a new
+    physics-informed machine learning method of characterizing an estimated stability region by
+    inferring a Lyapunov function from system trajectory data that treats the dynamical system as a
+    black box and does not require explicit knowledge of the system governing equations. In our
+    presented Lyapunov function Inference method (LyapInf), we propose a quadratic form for the
+    unknown Lyapunov function and fit the unknown quadratic operator to system trajectory data by
+    minimizing the average residual of the Zubov equation, a first-order partial differential
+    equation whose solution yields a Lyapunov function. The inferred quadratic Lyapunov function can
+    then characterize an ellipsoidal estimate of the stability region. Numerical results on benchmark
+    examples demonstrate that our physics-informed stability analysis method successfully
+    characterizes a near-maximal ellipsoid of the system stability region associated with the
+    inferred Lyapunov function without requiring knowledge of the system governing equations.
+  tags: [stability, Lyapunov functions, scientific ML]
+  note: Oral presentation
+  links:
+    paper: https://arc.aiaa.org/doi/10.2514/6.2026-1617
+    arxiv: https://arxiv.org/abs/2511.08831
     code: https://github.com/smallpondtom/LyapunovFunctionInference.jl
-    page:
-    bibtex:
-    notes: Oral Presentation
-    image: ./assets/img/lyapinf_pendulum.png
-  - title: "Energy-Preserving Reduced Operator Inference for Efficient Design and Control"
-    authors: <strong>Tomoki Koike</strong> and Elizabeth Qian
-    conference_short: AIAA SciTech
-    conference: AIAA SciTech Forum and Exposition, Jan. 2024 
-    pdf: https://arc.aiaa.org/doi/abs/10.2514/6.2024-1012
+  bibtex: |-
+    @inproceedings{koike2026lyapinf,
+      title     = {Physics-Informed Machine Learning for Characterizing System Stability},
+      author    = {Koike, Tomoki and Qian, Elizabeth},
+      booktitle = {AIAA SCITECH 2026 Forum},
+      publisher = {American Institute of Aeronautics and Astronautics},
+      year      = {2026},
+      doi       = {10.2514/6.2026-1617}
+    }
+
+- title: Energy-Preserving Reduced Operator Inference for Efficient Design and Control
+  authors: "**Tomoki Koike** and Elizabeth Qian"
+  venue: AIAA SciTech Forum and Exposition, Jan. 2024
+  venue_short: AIAA SciTech
+  date: Jan 2024
+  year: 2024
+  featured: false
+  image: assets/img/kse_train_ff.jpg
+  summary: >-
+    EP-OpInf learns reduced-order models from data while enforcing, via constrained optimization,
+    the energy-preserving structure of quadratic nonlinearities found in many fluid PDEs.
+    Demonstrated on the viscous Burgers' and Kuramoto–Sivashinsky equations.
+  abstract: >-
+    Many-query computations, in which a computational model for an engineering system must be
+    evaluated many times, are crucial in design and control. For systems governed by partial
+    differential equations (PDEs), typical high-fidelity numerical models are high-dimensional and too
+    computationally expensive for the many-query setting. Thus, efficient surrogate models are
+    required to enable low-cost computations in design and control. This work presents a
+    physics-preserving reduced model learning approach that targets PDEs whose quadratic operators
+    preserve energy, such as those arising in governing equations in many fluids problems. The
+    approach is based on the Operator Inference method, which fits reduced model operators to state
+    snapshot and time derivative data in a least-squares sense. However, Operator Inference does not
+    generally learn a reduced quadratic operator with the energy-preserving property of the original
+    PDE. Thus, we propose a new energy-preserving Operator Inference (EP-OpInf) approach, which
+    imposes this structure on the learned reduced model via constrained optimization. Numerical
+    results using the viscous Burgers' and Kuramoto-Sivashinksy equation (KSE) demonstrate that
+    EP-OpInf learns efficient and accurate reduced models that retain this energy-preserving structure.
+  tags: [operator inference, structure preservation, stability]
+  note: Oral presentation
+  links:
+    paper: https://arc.aiaa.org/doi/abs/10.2514/6.2024-1012
+    arxiv: https://arxiv.org/abs/2401.02889
     code: https://github.com/smallpondtom/LiftAndLearn.jl
     page: https://smallpondtom.github.io/LiftAndLearn.jl/stable/manual/nonintrusive/EPOpInf/
-    bibtex: 
-    notes: Oral Presentation
-    image: ./assets/img/kse_train_ff.png
+  bibtex: |-
+    @inproceedings{koike2024epopinf,
+      title     = {Energy-Preserving Reduced Operator Inference for Efficient Design and Control},
+      author    = {Koike, Tomoki and Qian, Elizabeth},
+      booktitle = {AIAA SCITECH 2024 Forum},
+      publisher = {American Institute of Aeronautics and Astronautics},
+      year      = {2024},
+      doi       = {10.2514/6.2024-1012}
+    }

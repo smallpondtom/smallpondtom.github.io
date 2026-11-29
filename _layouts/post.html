@@ -1,0 +1,57 @@
+---
+layout: default
+---
+{%- include i18n-setup.html -%}
+{%- if lang == "ja" -%}
+  {%- assign minutes = content | strip_html | number_of_words: "cjk" | divided_by: 400 | at_least: 1 -%}
+{%- else -%}
+  {%- assign minutes = content | strip_html | number_of_words | divided_by: 200 | at_least: 1 -%}
+{%- endif -%}
+{%- comment -%} Older/newer links stay within this language's post list {%- endcomment -%}
+{%- include lang-posts.html -%}
+{%- assign newer_post = nil -%}{%- assign older_post = nil -%}
+{%- for p in lang_posts -%}
+  {%- if p.url == page.url -%}
+    {%- assign i_newer = forloop.index0 | minus: 1 -%}
+    {%- assign i_older = forloop.index0 | plus: 1 -%}
+    {%- if i_newer >= 0 -%}{%- assign newer_post = lang_posts[i_newer] -%}{%- endif -%}
+    {%- assign older_post = lang_posts[i_older] -%}
+  {%- endif -%}
+{%- endfor -%}
+<article class="post">
+  <header class="page-header post-header">
+    <div class="container narrow">
+      <a class="back-link" href="{{ lbase | append: '/blog/' | relative_url }}">{{ t.back_to_posts }}</a>
+      <h1 class="page-title">{{ page.title }}</h1>
+      <p class="meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: t.date_long }}</time>
+        <span>{{ t.min_read | replace: "%n", minutes }}</span>
+      </p>
+      {%- if page.tags.size > 0 %}
+      <ul class="tags" aria-label="{{ t.topics }}">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+      {%- endif %}
+    </div>
+  </header>
+
+  <div class="container narrow">
+    {%- if page.image %}
+    <figure class="figure post-hero">
+      <img src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' }}">
+      {%- if page.image_caption %}<figcaption>{{ page.image_caption }}</figcaption>{% endif %}
+    </figure>
+    {%- endif %}
+
+    <div class="prose">
+      {{ content }}
+    </div>
+
+    <nav class="post-nav" aria-label="More posts">
+      {%- if older_post %}
+      <a class="post-nav-link" href="{{ older_post.url | relative_url }}"><span class="label">{{ t.older }}</span><span>{{ older_post.title }}</span></a>
+      {%- else %}<span></span>{% endif %}
+      {%- if newer_post %}
+      <a class="post-nav-link next" href="{{ newer_post.url | relative_url }}"><span class="label">{{ t.newer }}</span><span>{{ newer_post.title }}</span></a>
+      {%- endif %}
+    </nav>
+  </div>
+</article>

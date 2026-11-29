@@ -1,0 +1,123 @@
+# =============================================================================
+#  UI TEXT in each language — buttons, section headings, labels.
+# -----------------------------------------------------------------------------
+#  Your *content* (bio, papers, CV) is in the other _data files; the Japanese
+#  versions of those are in _data/ja/. This file is only for the site's own words.
+#  `%n` is replaced by a number.
+# =============================================================================
+
+en:
+  lang_name: English
+  switch_label: 日本語          # text on the language button (names the OTHER language)
+  switch_aria: 日本語で表示
+  skip: Skip to content
+  menu_open: Open menu
+  menu_close: Close menu
+  theme_toggle: Toggle dark mode
+  cv: CV
+  email: Email
+  download_cv: Download CV (PDF)
+  about: About
+  interests: Research interests
+  news: News
+  selected_pubs: Selected Publications
+  all_pubs: All publications
+  featured_projects: Featured Projects
+  all_projects: All projects
+  experience: Experience
+  full_cv: Full CV
+  view_full_cv: View full CV
+  writing: Writing
+  all_posts: All posts
+  latest_post: Latest post
+  read_post: Read the post
+  no_posts: No posts yet.
+  back_to_posts: "← All posts"
+  older: "← Older"
+  newer: "Newer →"
+  min_read: "%n min read"
+  abstract: Abstract
+  abstract_bibtex: Abstract & BibTeX
+  bibtex: BibTeX
+  copy: Copy
+  details: Details
+  more: More
+  topics: Topics
+  present: Present
+  get_in_touch: Get in touch
+  copy_email: Copy email address
+  copied: Copied to clipboard
+  back_to_top: Back to top
+  built_with: 'Built with <a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a>, hosted on GitHub Pages.'
+  rss: Blog RSS feed
+  date_long: "%B %-d, %Y"
+  date_card: "%b %-d, %Y"
+  date_month: "%b %Y"
+  links:
+    paper: Paper
+    arxiv: arXiv
+    code: Code
+    page: Project page
+    docs: Docs
+    demo: Demo
+    slides: Slides
+    video: Video
+    poster: Poster
+
+ja:
+  lang_name: 日本語
+  switch_label: EN
+  switch_aria: View in English
+  skip: 本文へスキップ
+  menu_open: メニューを開く
+  menu_close: メニューを閉じる
+  theme_toggle: ダークモードの切り替え
+  cv: CV
+  email: メール
+  download_cv: CVをダウンロード（PDF・英語）
+  about: プロフィール
+  interests: 研究分野
+  news: ニュース
+  selected_pubs: 主要論文
+  all_pubs: 論文一覧
+  featured_projects: 主なプロジェクト
+  all_projects: プロジェクト一覧
+  experience: 経歴
+  full_cv: 経歴の詳細
+  view_full_cv: 経歴の詳細を見る
+  writing: ブログ
+  all_posts: 記事一覧
+  latest_post: 最新記事
+  read_post: 記事を読む
+  no_posts: まだ記事はありません。
+  back_to_posts: "← 記事一覧"
+  older: "← 前の記事"
+  newer: "次の記事 →"
+  min_read: "約%n分で読めます"
+  abstract: 概要（英語）
+  abstract_bibtex: 概要（英語）・BibTeX
+  bibtex: BibTeX
+  copy: コピー
+  details: 詳細
+  more: 詳しく見る
+  topics: トピック
+  present: 現在
+  get_in_touch: 連絡先
+  copy_email: メールアドレスをコピー
+  copied: コピーしました
+  back_to_top: ページの先頭へ
+  built_with: '<a href="https://jekyllrb.com" target="_blank" rel="noopener">Jekyll</a> で構築し、GitHub Pages で公開しています。'
+  rss: ブログのRSSフィード
+  date_long: "%Y年%-m月%-d日"
+  date_card: "%Y年%-m月%-d日"
+  date_month: "%Y年%-m月"
+  links:
+    paper: 論文
+    arxiv: arXiv
+    code: コード
+    page: プロジェクトページ
+    docs: ドキュメント
+    demo: デモ
+    slides: スライド
+    video: 動画
+    poster: ポスター

@@ -1,0 +1,31 @@
+# =============================================================================
+#  NEWS — short updates shown on the home page (newest first).
+# -----------------------------------------------------------------------------
+#  date: any text you like, e.g. "Jul 2026"
+#  text: one line (markdown allowed, e.g. [link text](https://...))
+#  Only the first `show_on_home` items appear on the home page.
+# =============================================================================
+
+show_on_home: 8
+
+items:
+  - date: Nov 2026
+    text: Two new preprints with collaborators — [Multifidelity Operator Inference](https://arxiv.org/abs/2611.13624) (to appear at AIAA SciTech 2027) and [SparseModesNet for coupled THM systems](https://arxiv.org/abs/2611.09616).
+  - date: Oct 2026
+    text: "[SparseModesNet](https://arxiv.org/abs/2605.27756) was accepted to the SIAM Journal on Scientific Computing!"
+  - date: Oct 2026
+    text: New preprint on [Greedy Orthogonal Polynomial Manifolds with Lipschitz control](https://arxiv.org/abs/2610.33784), with Benjamin Peherstorfer and Elizabeth Qian.
+  - date: Aug 2026
+    text: Wrapped up my summer as a Probabilistic Design Fellow Intern at GE Aerospace Research.
+  - date: Jul 2026
+    text: Presented SparseModesNet at WCCM-ECCOMAS 2026 in Munich, Germany.
+  - date: May 2026
+    text: Presented Streaming Operator Inference at ILAS 2026 and YMMOR 2026 in Blacksburg, VA.
+  - date: Jan 2026
+    text: PruneDeepONet won the Social Media Bonus Award at the 1st Virtual Tesseract Hackathon by Pasteur Labs.
+  - date: Jan 2026
+    text: Presented LyapInf at AIAA SciTech 2026, and posted [Streaming Operator Inference](https://arxiv.org/abs/2601.12161) on arXiv.
+  - date: Aug 2025
+    text: Completed my summer internship at the National Laboratory of the Rockies (formerly NREL) in Golden, CO.
+  - date: Oct 2024
+    text: Presented Lyapunov function inference (LyapInf) at SIAM MDS in Atlanta, GA.

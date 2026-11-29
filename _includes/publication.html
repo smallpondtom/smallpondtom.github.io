@@ -1,0 +1,63 @@
+{%- comment -%}
+  One publication card. Usage: {% include publication.html pub=pub %}
+  Data: _data/publications.yml (English) + _data/ja/publications.yml (Japanese summary/note).
+  Expects `lang`, `t`, `tr_data` from _includes/i18n-setup.html.
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign tr = nil -%}
+{%- if tr_data -%}{%- assign tr = tr_data.publications | where: "en", pub.title | first -%}{%- endif -%}
+{%- assign uid = pub.title | slugify | truncate: 40, "" -%}
+{%- assign p_title = tr.title | default: pub.title -%}
+{%- assign p_summary = tr.summary | default: pub.summary -%}
+{%- assign p_note = tr.note | default: pub.note -%}
+<article class="pub">
+  {%- if pub.image %}
+  <div class="pub-media">
+    <img src="{{ pub.image | relative_url }}" alt="Figure from “{{ pub.title }}”" loading="lazy" decoding="async">
+  </div>
+  {%- endif %}
+  <div class="pub-body">
+    <p class="meta">
+      {%- if pub.venue_short %}<span class="badge">{{ pub.venue_short }}</span>{% endif %}
+      {%- if pub.date %}<span>{{ pub.date | localize_date: lang }}</span>{% endif %}
+      {%- if p_note %}<span class="note">{{ p_note }}</span>{% endif %}
+    </p>
+    <h3 class="pub-title">
+      {%- assign main = pub.links.paper | default: pub.links.arxiv -%}
+      {%- if main -%}<a href="{{ main }}" target="_blank" rel="noopener">{{ p_title }}</a>{%- else -%}{{ p_title }}{%- endif -%}
+    </h3>
+    <p class="pub-authors">{{ pub.authors | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- if pub.venue %}<p class="pub-venue">{{ pub.venue }}</p>{% endif %}
+    {%- if p_summary %}<p class="summary">{{ p_summary }}</p>{% endif %}
+
+    {%- if pub.tags %}
+    <ul class="tags" aria-label="{{ t.topics }}">{% for tag in pub.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {%- endif %}
+
+    <div class="link-row">
+      {%- for l in pub.links %}
+        {%- assign kind = l[0] -%}{%- assign href = l[1] -%}
+        {%- if href and href != "" %}
+        <a class="btn btn-sm" href="{{ href }}" target="_blank" rel="noopener">{% include icon.html name=kind %} {{ t.links[kind] | default: kind }}</a>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+
+    {%- if pub.abstract or pub.bibtex %}
+    <details class="reveal">
+      <summary>{% if pub.abstract %}{% if pub.bibtex %}{{ t.abstract_bibtex }}{% else %}{{ t.abstract }}{% endif %}{% else %}{{ t.bibtex }}{% endif %}</summary>
+      <div class="reveal-body">
+        {%- if pub.abstract %}<p class="abstract" lang="en">{{ pub.abstract }}</p>{% endif %}
+        {%- if pub.bibtex %}
+        <div class="code-wrap">
+          <pre id="bib-{{ uid }}"><code>{{ pub.bibtex | xml_escape }}</code></pre>
+          <button class="btn btn-sm copy-btn code-copy" type="button" data-copy-target="#bib-{{ uid }}">
+            <span class="copy-icon">{% include icon.html name="copy" %}</span><span class="copied-icon">{% include icon.html name="check" %}</span> {{ t.copy }}
+          </button>
+        </div>
+        {%- endif %}
+      </div>
+    </details>
+    {%- endif %}
+  </div>
+</article>

@@ -1,57 +1,84 @@
-# Basic Information 
+# =============================================================================
+#  Site-wide settings
+# -----------------------------------------------------------------------------
+#  Most of your *content* (bio, publications, projects, CV) lives in the
+#  _data/ folder, NOT here. This file only holds technical settings.
+#
+#  NOTE: Jekyll reads this file once at start-up. If you change it while
+#  `bundle exec jekyll serve` is running, stop the server (Ctrl+C) and restart.
+# =============================================================================
+
 title: Tomoki Koike
-position: Ph.D. Research Assistant
-affiliation: Georgia Institute of Technology, School of Aerospace Engineering
-email: tkoike@gatech.edu
+tagline: Aerospace Engineering · Model Reduction · Scientific ML   # browser-tab text on the home page
+description: >-
+  Tomoki Koike — aerospace engineer and computational scientist at Georgia Tech
+  working on data-driven model reduction, stability-aware surrogate models,
+  and scientific machine learning.
+lang: en-US
+url: "https://smallpondtom.github.io"   # your live address (no trailing slash)
+baseurl: ""                              # leave empty for a <username>.github.io site
 
-# Search Engine Optimization (SEO)
-# The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: minimal light georgia tech tomoki koike model reduction scientific machine learning
-description: A personal website of Tomoki Koike, an aerospace engineering Ph.D. student at Georgia Tech.
-canonical: smallpondtom.github.io
-
-# Links 
-# If you don't need one of them, you may delete the corresponding line.
-google_scholar: https://scholar.google.com/citations?user=HFoIGcMAAAAJ&hl=en
-cv_link: assets/files/curriculum_vitae.pdf
-github_link: https://github.com/smallpondtom
-linkedin: https://www.linkedin.com/in/tomoki-koike
-# twitter: https://twitter.com/
-
-# Images (e.g., your profile picture and your website's favicon) 
-# "favicon" and "favicon_dark" are used for the light and dark modes, respectively. 
-avatar: ./assets/img/avatar.png
-favicon: ./assets/img/favicon.png
-favicon_dark: ./assets/img/favicon-dark.png
-
-# Footnote
-# You may use the option to disable the footnote, "Powered by Jekyll and Minimal Light theme."
-enable_footnote: true
-
-# Auto Dark Mode
-# You may use the option to disable the automatic dark theme
-auto_dark_mode: true
-
-# Font
-# You can use this option to choose between Serif or Sans Serif fonts.
-font: "Serif" # or "Sans Serif"
-
-# Google Analytics ID
-# Please remove this if you don't use Google Analytics
+# Google Analytics 4 measurement ID (only loaded on the live site).
+# Delete the line to disable analytics.
 google_analytics: G-CCGVFGXC2F
 
-# Use this project as a remote theme for GitHub Pages
-# See the guide here: https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/adding-a-theme-to-your-github-pages-site-using-jekyll
-remote_theme: yaoyao-liu/minimal-light
+# Blog post URLs look like /blog/2026/my-post-title/
+permalink: /blog/:year/:title/
+excerpt_separator: "<!--more-->"   # text above this marker = post preview
 
-# The following files will be removed from the generated website.
+# Markdown + code highlighting
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  math_engine: null       # math is rendered in the browser by KaTeX instead
+
+# Plugins (all work both locally and on GitHub Pages)
+plugins:
+  - jekyll-feed      # creates /feed.xml (RSS) for the blog
+  - jekyll-seo-tag   # adds search-engine / social-share <meta> tags
+  - jekyll-sitemap   # creates /sitemap.xml
+
+feed:
+  path: blog/feed.xml
+
+# Defaults so you don't have to repeat front matter in every file
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en                 # every page is English unless set otherwise
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+  - scope:
+      path: "pages"
+    values:
+      layout: page
+  # ---- Japanese version ----
+  - scope:
+      path: "ja"               # pages in the ja/ folder
+    values:
+      lang: ja
+      layout: page
+  - scope:
+      path: "_posts/ja"        # Japanese blog posts
+      type: posts
+    values:
+      lang: ja
+      permalink: /ja/blog/:year/:title/
+
+# Files and folders that should NOT be published
 exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
-  - README_zh_Hans.md
-  - README_zh_Hant.md
-  - README_de.md
   - LICENSE
-  - minimal-light.gemspec
+  - vendor/
+  - .bundle/
   - html_source_file/
+  - scripts/
+  - "*.sh"

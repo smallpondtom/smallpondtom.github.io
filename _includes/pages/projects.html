@@ -1,0 +1,7 @@
+{%- comment -%} Body of the Projects page (English + Japanese). Content: _data/projects.yml {%- endcomment -%}
+{%- include i18n-setup.html -%}
+<div class="card-grid">
+  {%- for p in site.data.projects %}
+    {% include project.html project=p %}
+  {%- endfor %}
+</div>

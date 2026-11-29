@@ -1,0 +1,76 @@
+# =============================================================================
+#  PROFILE — who you are. Shown in the hero, About section, and footer.
+# -----------------------------------------------------------------------------
+#  Text fields marked (markdown) accept **bold**, *italics* and [links](https://…).
+#  Image paths are relative to the site root, e.g. assets/img/headshot.jpg
+# =============================================================================
+
+name: Tomoki Koike
+# Short, one-line role shown under your name.
+position: Ph.D., Aerospace Engineering
+affiliation: Georgia Institute of Technology
+affiliation_link: https://ae.gatech.edu
+location: Atlanta, GA
+
+# Degree / credential lines shown in the hero (keep to 2–3).
+credentials:
+  - "Ph.D. in Aerospace Engineering — Georgia Tech"
+  - "M.S. in Computational Science & Engineering — Georgia Tech"
+  - "B.S. in Aerospace Engineering — Purdue University"
+
+# ONE sentence that says what you do. (markdown)
+tagline: >-
+  I build data-driven reduced-order models that make simulations of
+  large-scale dynamical systems fast, stable, and physically faithful.
+
+# Your photo. Replace the file or change the path. A ~900px-wide JPG is plenty.
+headshot: assets/img/headshot.jpg
+headshot_alt: Portrait of Tomoki Koike
+
+email: tkoike@gatech.edu
+cv: assets/files/curriculum_vitae.pdf
+
+# Links shown as buttons in the hero and as icons in the footer.
+# `icon` must be one of: github, scholar, linkedin, email, cv, orcid, x, globe
+# Delete any entry you don't want. Order here = order on the page.
+links:
+  - label: GitHub
+    icon: github
+    url: https://github.com/smallpondtom
+  - label: Google Scholar
+    icon: scholar
+    url: https://scholar.google.com/citations?user=HFoIGcMAAAAJ&hl=en
+  - label: LinkedIn
+    icon: linkedin
+    url: https://www.linkedin.com/in/tomoki-koike
+
+# Two short paragraphs for the About section. (markdown)
+about:
+  - >-
+    I am a researcher in the School of Aerospace Engineering at Georgia Tech, where I also
+    earned a Master's in Computational Science and Engineering. Before coming to Georgia Tech,
+    I earned my Bachelor of Science in Aerospace Engineering at
+    [Purdue University](https://engineering.purdue.edu/AAE). I work in the
+    [Aerospace Computational Engineering (ACE) Lab](https://www.elizabethqian.com/research/ace-group)
+    with [Dr. Elizabeth Qian](https://www.elizabethqian.com/home), developing data-driven
+    model reduction methods for large-scale dynamical systems, with applications in fluid
+    dynamics, turbulent flows, and wind-energy modeling.
+  - >-
+    Drawing on a background in control theory, I focus on reduced-order models that are not
+    only fast but also *trustworthy*: stability-informed, structure-preserving, and able to
+    learn from data as it streams in. The goal is faster, cheaper, and physically accurate
+    simulation that enables digital twins, sim-to-real transfer, and many-query engineering
+    design.
+
+# Research interests shown next to the About text.
+interests:
+  - name: Model reduction
+    detail: POD, Operator Inference (OpInf)
+  - name: Control theory
+    detail: stability analysis, stable surrogate modeling
+  - name: Randomized numerical linear algebra
+    detail: randomized SVD, randomized least squares
+  - name: Scientific machine learning
+    detail: physics-informed ML, neural operators
+  - name: Other
+    detail: multifidelity modeling, inverse problems

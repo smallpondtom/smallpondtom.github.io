@@ -1,0 +1,45 @@
+{%- comment -%}
+  A vertical timeline of CV entries.
+  Usage: {% include timeline.html entries=list collapsible=true %}
+    collapsible=true -> bullet points hidden behind a "Details" toggle (home page)
+  Japanese text comes from _data/ja/experience.yml `entries`, matched by "title | org"
+  (keep in sync with scripts/i18n_common.rb).
+{%- endcomment -%}
+<ol class="timeline">
+  {%- for e in include.entries %}
+  {%- assign tr = nil -%}
+  {%- if tr_data -%}
+    {%- assign key = e.title | append: " | " | append: e.org -%}
+    {%- assign tr = tr_data.experience.entries | where: "en", key | first -%}
+  {%- endif -%}
+  {%- assign e_title = tr.title | default: e.title -%}
+  {%- assign e_org = tr.org | default: e.org -%}
+  {%- assign e_loc = tr.location | default: e.location -%}
+  {%- assign e_points = tr.points | default: e.points %}
+  <li class="tl-item">
+    <p class="tl-date">
+      {{- e.start | localize_date: lang -}}
+      {%- if e.end and e.end != "" %} – {{ e.end | localize_date: lang }}{% elsif e.end == "" %} – {{ t.present }}{% endif -%}
+    </p>
+    <div class="tl-body">
+      <h3 class="tl-title">{{ e_title }}</h3>
+      {%- if e_org %}
+      <p class="tl-org">
+        {%- if e.org_link %}<a href="{{ e.org_link }}" target="_blank" rel="noopener">{{ e_org }}</a>{% else %}{{ e_org }}{% endif -%}
+        {%- if e_loc %}<span class="muted"> · {{ e_loc }}</span>{% endif -%}
+      </p>
+      {%- endif %}
+      {%- if e_points %}
+        {%- if include.collapsible %}
+      <details class="reveal">
+        <summary>{{ t.details }}</summary>
+        <ul class="tl-points reveal-body">{% for pt in e_points %}<li>{{ pt | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
+      </details>
+        {%- else %}
+      <ul class="tl-points">{% for pt in e_points %}<li>{{ pt | markdownify | remove: "<p>" | remove: "</p>" | strip }}</li>{% endfor %}</ul>
+        {%- endif %}
+      {%- endif %}
+    </div>
+  </li>
+  {%- endfor %}
+</ol>

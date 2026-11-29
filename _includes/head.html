@@ -1,0 +1,70 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+{%- comment -%} Apply the saved light/dark choice before the page paints (prevents a flash). {%- endcomment -%}
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+
+{%- comment -%}
+  Language: if the visitor picked a language with the EN/日本語 button before, and this
+  page exists in that language, go there straight away.
+{%- endcomment -%}
+{% if alt_exact %}
+<script>
+  (function () {
+    try {
+      var l = localStorage.getItem("lang");
+      if (l && l !== "{{ lang }}") location.replace("{{ alt_url }}" + location.hash);
+    } catch (e) {}
+  })();
+</script>
+<link rel="alternate" hreflang="{{ other }}" href="{{ alt_page.url | absolute_url }}">
+{% endif %}
+<link rel="alternate" hreflang="{{ lang }}" href="{{ page.url | absolute_url }}">
+
+{%- comment -%} <title>, description, social-share cards (jekyll-seo-tag plugin) {%- endcomment -%}
+{% seo %}
+{% feed_meta %}
+
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#17252A">
+
+<link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}">
+<link rel="icon" type="image/png" href="{{ '/assets/img/favicon.png' | relative_url }}" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" href="{{ '/assets/img/favicon-dark.png' | relative_url }}" media="(prefers-color-scheme: dark)">
+
+{%- comment -%} Fonts: JetBrains Mono (body), Raleway (headings), Source Serif 4 (accents); Noto JP on Japanese pages {%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Raleway:wght@500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap">
+
+{%- if lang == "ja" %}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800&family=Noto+Serif+JP:wght@400;500&display=swap">
+{%- endif %}
+
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+
+{%- comment -%} LaTeX math for blog posts: add `math: true` to a post's front matter. {%- endcomment -%}
+{% if page.math %}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.querySelector('.prose'), {delimiters: [{left: '$$', right: '$$', display: true}, {left: '\\[', right: '\\]', display: true}, {left: '$', right: '$', display: false}, {left: '\\(', right: '\\)', display: false}]});"></script>
+{% endif %}
+
+{%- comment -%} Google Analytics only on the live site, never while you preview locally. {%- endcomment -%}
+{% if site.google_analytics and jekyll.environment == "production" %}
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag("js", new Date());
+  gtag("config", "{{ site.google_analytics }}");
+</script>
+{% endif %}

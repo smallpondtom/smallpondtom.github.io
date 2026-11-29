@@ -1,0 +1,27 @@
+{%- comment -%}
+  Body of the Blog page (English + Japanese). Lists the files in _posts/ for this language;
+  posts that exist only in the other language are listed too, with a language badge.
+  To write a new post, see README.md → "Write a blog post".
+{%- endcomment -%}
+{%- include i18n-setup.html -%}
+{%- include lang-posts.html -%}
+{%- if lang_posts.size == 0 %}
+<p class="muted">{{ t.no_posts }}</p>
+{%- else %}
+  {% include post-card.html post=lang_posts.first featured=true %}
+
+  {%- assign rest = lang_posts | slice: 1, 1000 -%}
+  {%- if rest.size > 0 %}
+  {%- assign by_year = rest | group_by_exp: "p", "p.date | date: '%Y'" -%}
+  {%- for group in by_year %}
+  <section class="year-group" aria-labelledby="blog-{{ group.name }}">
+    <h2 class="year-label" id="blog-{{ group.name }}">{{ group.name }}{% if lang == "ja" %}年{% endif %}</h2>
+    <div class="post-stack">
+      {%- for post in group.items %}
+        {% include post-card.html post=post %}
+      {%- endfor %}
+    </div>
+  </section>
+  {%- endfor %}
+  {%- endif %}
+{%- endif %}

@@ -1,0 +1,42 @@
+{%- comment -%}
+  One project card. Usage: {% include project.html project=p %}
+  Data: _data/projects.yml (English) + _data/ja/projects.yml (Japanese summary/details).
+  Expects `lang`, `t`, `tr_data` from _includes/i18n-setup.html.
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign tr = nil -%}
+{%- if tr_data -%}{%- assign tr = tr_data.projects | where: "en", p.title | first -%}{%- endif -%}
+{%- assign p_summary = tr.summary | default: p.summary -%}
+{%- assign p_details = tr.details | default: p.details -%}
+<article class="card project">
+  {%- if p.image %}
+  <div class="card-media">
+    <img src="{{ p.image | relative_url }}" alt="" loading="lazy" decoding="async">
+  </div>
+  {%- endif %}
+  <div class="card-body">
+    <p class="meta"><span>{{ p.date | localize_date: lang }}</span></p>
+    <h3 class="card-title">
+      {%- assign main = p.links.code | default: p.links.docs | default: p.links.demo -%}
+      {%- if main -%}<a href="{{ main }}" target="_blank" rel="noopener">{{ p.title }}</a>{%- else -%}{{ p.title }}{%- endif -%}
+    </h3>
+    <p class="summary">{{ p_summary }}</p>
+    {%- if p.tags %}
+    <ul class="tags" aria-label="{{ t.topics }}">{% for tag in p.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+    {%- endif %}
+    {%- if p_details %}
+    <details class="reveal">
+      <summary>{{ t.more }}</summary>
+      <div class="reveal-body">{{ p_details | markdownify }}</div>
+    </details>
+    {%- endif %}
+    <div class="link-row">
+      {%- for l in p.links %}
+        {%- assign kind = l[0] -%}{%- assign href = l[1] -%}
+        {%- if href and href != "" %}
+        <a class="btn btn-sm" href="{{ href }}" target="_blank" rel="noopener">{% include icon.html name=kind %} {{ t.links[kind] | default: kind }}</a>
+        {%- endif -%}
+      {%- endfor %}
+    </div>
+  </div>
+</article>
